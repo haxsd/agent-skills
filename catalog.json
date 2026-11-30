@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-11-10",
   "baselineCommit": "f4d28cf7c0ff98f38793060a8511f4c05b71512b",
-  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。",
+  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。",
   "categories": [
     {
       "id": "requirements-planning",
@@ -2546,6 +2546,43 @@
         {
           "file": "UPSTREAM.json",
           "text": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+        }
+      ]
+    },
+    {
+      "name": "minimal-change",
+      "category": "implementation-orchestration",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "写、改、修代码时取最小但完整的改动：先复用现有代码、标准库和已装依赖，不省校验、错误处理、安全与无障碍，非平凡逻辑留小测试。",
+      "uniqueValue": "管「写之前别写多」：和 code-simplification（已能工作的代码改清楚）、code-review（审查已有改动）分开；瘦身时有用功能全留、拿不准就保留，收尾写明跳过项与风险。",
+      "issues": [
+        "未做模型行为对照评估；上游自报的减码比例是作者自测，不能当作本仓收益。"
+      ],
+      "improvements": [
+        "积累几组正反例：该复用却新写、为省代码砍掉校验、凑数测试与必要测试的区分。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "用户要加一个小功能，仓库已有同类 helper，改动复用它而不是新写一层封装。",
+        "用户要求给代码瘦身，删掉重复防御判断但保留所有对外行为，拿不准的项列给用户决定。",
+        "审查一份已有改动是否过度设计改走 code-review 的 lean-review 参考。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "name: minimal-change"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "## 绝不省"
+        },
+        {
+          "file": "UPSTREAM.json",
+          "text": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
         }
       ]
     }

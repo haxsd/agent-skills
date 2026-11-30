@@ -12,7 +12,7 @@ license: MIT; inspirational source Apache-2.0, see LICENSE.txt and LICENSES/Apac
 
 ### 何时用
 
-代码已经能工作（或粘贴的片段本身可运行），但读起来比应有的更绕，需要在行为不变的前提下改清楚时使用。模块级或目录级的架构重构用 [codebase-architecture](../codebase-architecture/SKILL.md)。审查缺陷用 [code-review](../code-review/SKILL.md)。
+代码已经能工作（或粘贴的片段本身可运行），但读起来比应有的更绕，需要在行为不变的前提下改清楚时使用。模块级或目录级的架构重构用 [codebase-architecture](../codebase-architecture/SKILL.md)。审查缺陷用 [code-review](../code-review/SKILL.md)。写新代码或修 bug 时控制「写多少」用 [minimal-change](../minimal-change/SKILL.md)。
 
 ### 依赖与宿主
 

@@ -16,7 +16,7 @@
 .\install.ps1 -Preset core
 ```
 
-`core` 当前包含 14 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`code-review`、`finishing-a-development-branch`、`windows-powershell-safe`、`env-doctor`、`toolkit-map`、`reverse-skill`、`reverse-skills`、`skill-scanner`、`skill-discovery`。
+`core` 当前包含 15 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`minimal-change`、`code-review`、`finishing-a-development-branch`、`windows-powershell-safe`、`env-doctor`、`toolkit-map`、`reverse-skill`、`reverse-skills`、`skill-scanner`、`skill-discovery`。
 
 `-Preset` 与 `-Only` 互斥；`presets` 只是推荐组合，实际落到哪些平台仍由各技能的 `defaultTargets` 决定。核心集适合作为新机器的默认安装，不再全量挂载几十个领域技能。
 

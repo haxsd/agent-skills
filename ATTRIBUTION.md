@@ -453,15 +453,18 @@ toolkit-map · 外部 · **本仓原创**
 - 上游：[Sentry / Functional Software, Inc.](https://github.com/getsentry/skills)；许可：Apache-2.0；固定版本：`d18b7aa8ba878354e5c348310230e652f7690f9c`。详情：[skills/code-review/UPSTREAM.json](skills/code-review/UPSTREAM.json)。
   - 另借鉴：[https://github.com/trailofbits/skills](https://github.com/trailofbits/skills)；版本：`8e54050ae63c2f62224c35b1616efe71865b4777`；范围：differential-review 的 CC-BY-SA-4.0 派生文件 references/differential-review.md（中文改写、只读化、按本仓校准裁剪）；署名与相同方式共享要求见 LICENSE.txt。
   - 另借鉴：[https://github.com/openai/skills](https://github.com/openai/skills)；版本：`49f948faa9258a0c61caceaf225e179651397431`；范围：gh-address-comments 的 scripts/fetch_comments.py（Apache-2.0）改写为 scripts/fetch_pr_comments.py：--pr/--repo/--unresolved、base 仓库解析、分页去重、UTF-8；上游 SKILL.md 的“编号列出、按用户选择处理”并入处理反馈第 0 步。。
+  - 另借鉴：[https://github.com/DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)；版本：`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`；范围：references/lean-review.md：中文改写，只取负载假设、精简分类、无具体情形不报与面向非作者的编号四段输出；正确性与安全检查仍走 SKILL.md 主流程。。
 - 来源：[Jesse Vincent / obra](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review)；许可：MIT（上游已核验；收录版本待核验）；收录版本：待核验。
 - 来源：[Jesse Vincent / obra](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review)；许可：MIT（上游已核验；收录版本待核验）；收录版本：待核验。
 - 来源：[Trail of Bits](https://github.com/trailofbits/skills/tree/8e54050ae63c2f62224c35b1616efe71865b4777/plugins/differential-review/skills/differential-review)；许可：CC-BY-SA-4.0（仅独立差异审查参考）；收录版本：8e54050ae63c2f62224c35b1616efe71865b4777。
 - 来源：[OpenAI](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments)；许可：Apache-2.0（仅 scripts/fetch_pr_comments.py）；收录版本：49f948faa9258a0c61caceaf225e179651397431。
+- 来源：[DietrichGebert](https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-review)；许可：MIT（仅 references/lean-review.md）；收录版本：ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10。
 
 本仓贡献：
 - 保留只读审查与反馈入口，按差异语义选择差异影响、凭据序列化和 GitHub Actions 专项参考，不把小改动扩大为全仓审计。
 - 补充实际权限、数据流与有效防护证据，分开严重程度、置信度和待确认项，新增正反例评估。
 - 2026-11-03 并入 gh-address-comments：改写 PR 评论拉取脚本（--pr/--repo/--unresolved、base 仓库解析、分页去重、UTF-8），处理反馈增加拉全与编号步骤。
+- 2026-11-30 并入 ponytail-review 的精简审查角度：新增 references/lean-review.md（负载假设、精简分类、无具体情形不报、编号四段输出），不另设审查入口。
 
 通用入口、历史 obra MIT 模板、Sentry Apache-2.0 参考与 Trail of Bits CC-BY-SA-4.0 参考按文件界定许可；原创改进不把整个目录重授单一许可。
 
@@ -826,3 +829,17 @@ UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的
 - 按本仓边界改产物目录，禁止写入或提交公开仓库的内部资料路径。
 
 基于 Cloudflare security-audit（MIT）的原创改进。
+
+## minimal-change
+
+[minimal-change](skills/minimal-change/SKILL.md) · 启用 · **原创改进（基于上游）**
+
+原创贡献者：agent-skills contributors。
+- 上游：[DietrichGebert](https://github.com/DietrichGebert/ponytail)；许可：MIT；固定版本：`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`。详情：[skills/minimal-change/UPSTREAM.json](skills/minimal-change/UPSTREAM.json)。
+- 来源：[DietrichGebert](https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail)；许可：MIT（上游已核验）；收录版本：ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10。
+
+本仓贡献：
+- 中文改写为宿主中立的「最小完整改动」流程，并与 code-simplification、code-review、codebase-architecture、test-driven-development 分工。
+- 加入瘦身原则（有用功能与修复全留，只砍明显多余的防御代码和凑数测试，拿不准就保留）与收尾风险说明；去掉 Claude Code 专属命令、状态栏、hooks、看板与统计。
+
+基于 DietrichGebert/ponytail 核心技能（MIT）的原创改进；上游 ponytail-review 的精简角度并入 code-review/references/lean-review.md。

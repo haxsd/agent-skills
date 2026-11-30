@@ -5,7 +5,7 @@ description: 审查代码改动或处理审查反馈；检查需求符合性、�
 
 # 代码审查
 
-两种模式：发起/执行审查，处理收到的审查反馈。在完成任务、较大功能或合并前安排审查。用户明确要求对仓库做一次全面源码安全审计时，改走 `security-audit`，不要用本技能代替。
+两种模式：发起/执行审查，处理收到的审查反馈。在完成任务、较大功能或合并前安排审查。用户明确要求对仓库做一次全面源码安全审计时，改走 `security-audit`，不要用本技能代替。动手写代码前决定改多少用 `minimal-change`；只把已能工作的代码改清楚用 `code-simplification`。
 
 默认只读：不切换当前 HEAD、不改用户文件、不执行目标项目的工作流或测试（`npm ci` 等安装会先运行第三方脚本）、不上传源码、不代发或回复 PR 评论，除非用户明确授权。专项参考按差异语义按需读取，小改动不强制加载。
 
@@ -20,6 +20,7 @@ description: 审查代码改动或处理审查反馈；检查需求符合性、�
 | 认证/授权、加密、外部调用、值转移，或校验、权限检查被删改 | [references/differential-review.md](references/differential-review.md) |
 | 凭据/秘密字段，或 `repr`/`str`/`asdict`/`model_dump`/`toJSON`、日志、遥测、缓存、接口响应、自定义 serializer 串接整对象 | [references/secret-serialization.md](references/secret-serialization.md) |
 | `.github/workflows`、`action.yml`、触发器、checkout、`permissions`、secrets、artifact/cache | [references/github-actions.md](references/github-actions.md) |
+| 用户问是否过度设计、能否删减或要瘦身审查，或差异是一大块 agent 新写的代码 | [references/lean-review.md](references/lean-review.md) |
 
 4. 逐项给出严重程度与置信度（分开）、具体文件与行号、触发条件、影响和修复方向。置信度由证据决定；可达性、权限、受众或调用链不明时标"待确认"并写清缺什么，不因单一模式或事件名直接定 Critical。区分基线已有风险与本次新增，说明覆盖范围与预算。
 5. 核对测试是否验证真实行为，区分已运行证据与静态推断；不为凑数提风格偏好。

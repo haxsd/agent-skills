@@ -8,6 +8,7 @@
       "test-driven-development",
       "writing-plans",
       "execute-plan",
+      "minimal-change",
       "code-review",
       "finishing-a-development-branch",
       "windows-powershell-safe",
@@ -407,6 +408,13 @@
     },
     {
       "name": "skill-discovery",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "minimal-change",
       "origin": "agents",
       "defaultTargets": [
         "agents"

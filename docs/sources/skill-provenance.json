@@ -596,12 +596,19 @@
           "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments",
           "license": "Apache-2.0（仅 scripts/fetch_pr_comments.py）",
           "revision": "49f948faa9258a0c61caceaf225e179651397431"
+        },
+        {
+          "author": "DietrichGebert",
+          "url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-review",
+          "license": "MIT（仅 references/lean-review.md）",
+          "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
         }
       ],
       "contributions": [
         "保留只读审查与反馈入口，按差异语义选择差异影响、凭据序列化和 GitHub Actions 专项参考，不把小改动扩大为全仓审计。",
         "补充实际权限、数据流与有效防护证据，分开严重程度、置信度和待确认项，新增正反例评估。",
-        "2026-11-03 并入 gh-address-comments：改写 PR 评论拉取脚本（--pr/--repo/--unresolved、base 仓库解析、分页去重、UTF-8），处理反馈增加拉全与编号步骤。"
+        "2026-11-03 并入 gh-address-comments：改写 PR 评论拉取脚本（--pr/--repo/--unresolved、base 仓库解析、分页去重、UTF-8），处理反馈增加拉全与编号步骤。",
+        "2026-11-30 并入 ponytail-review 的精简审查角度：新增 references/lean-review.md（负载假设、精简分类、无具体情形不报、编号四段输出），不另设审查入口。"
       ],
       "note": "通用入口、历史 obra MIT 模板、Sentry Apache-2.0 参考与 Trail of Bits CC-BY-SA-4.0 参考按文件界定许可；原创改进不把整个目录重授单一许可。"
     },
@@ -1066,6 +1073,26 @@
         "本仓原创的项目验证资产生成流程：宿主能力探测、launch/doctor/drive/evidence 四段结构、功能清单与生成后自跑一次；与 webapp-testing、env-doctor、agent-evals 的分工单独写明。"
       ],
       "note": "生成物落在目标项目的 .verify/<app>/，不进本仓；本仓只保留生成方法。"
+    },
+    {
+      "name": "minimal-change",
+      "kind": "derived",
+      "upstreamFiles": [
+        "skills/minimal-change/UPSTREAM.json"
+      ],
+      "sources": [
+        {
+          "author": "DietrichGebert",
+          "url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
+          "license": "MIT（上游已核验）",
+          "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+        }
+      ],
+      "contributions": [
+        "中文改写为宿主中立的「最小完整改动」流程，并与 code-simplification、code-review、codebase-architecture、test-driven-development 分工。",
+        "加入瘦身原则（有用功能与修复全留，只砍明显多余的防御代码和凑数测试，拿不准就保留）与收尾风险说明；去掉 Claude Code 专属命令、状态栏、hooks、看板与统计。"
+      ],
+      "note": "基于 DietrichGebert/ponytail 核心技能（MIT）的原创改进；上游 ponytail-review 的精简角度并入 code-review/references/lean-review.md。"
     }
   ]
 }

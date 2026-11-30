@@ -22,6 +22,13 @@
       "repository": "https://github.com/openai/skills",
       "commit": "49f948faa9258a0c61caceaf225e179651397431",
       "what": "gh-address-comments 的 scripts/fetch_comments.py（Apache-2.0）改写为 scripts/fetch_pr_comments.py：--pr/--repo/--unresolved、base 仓库解析、分页去重、UTF-8；上游 SKILL.md 的“编号列出、按用户选择处理”并入处理反馈第 0 步。"
+    },
+    {
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "path": "skills/ponytail-review",
+      "license": "MIT",
+      "what": "references/lean-review.md：中文改写，只取负载假设、精简分类、无具体情形不报与面向非作者的编号四段输出；正确性与安全检查仍走 SKILL.md 主流程。"
     }
   ],
   "validation": "维护者案例见 EVAL.md 与 evals/cases.json；专项参考是审查方法，不是自动扫描或可达性证明。本机评估结果保留在私有记录。"
