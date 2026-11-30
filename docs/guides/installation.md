@@ -35,7 +35,7 @@
 .\install.ps1 -Only docx,xlsx,pptx
 ```
 
-`skill-discovery` 定位仓库的顺序是：环境变量 `AGENTSKILLS_ROOT` → `%USERPROFILE%\Desktop\agentskills` → `%USERPROFILE%\Projects\agentskills` → `~/agentskills`。换机器时如果都不匹配，设置环境变量，或直接告诉 agent 实际路径。
+`skill-discovery` 先解析自身联接找到仓库（按核心集安装后无需配置），再依次试环境变量 `AGENTSKILLS_ROOT` 和 `Desktop`、`Projects`、用户目录下的 `agentskills` / `agent-skills`。直接从仓库读取而未安装时，如果都不匹配，设置环境变量，或直接告诉 agent 实际路径。
 
 ## 安装器行为
 
