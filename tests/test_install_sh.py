@@ -153,6 +153,13 @@ class InstallShTests(unittest.TestCase):
         self.assertFalse(old.is_symlink())
         self.assertTrue(self.dependency.is_dir())
 
+    def test_no_bare_variable_before_non_ascii(self):
+        # macOS 的 bash 3.2 会把紧跟的中文字节当成变量名的一部分，set -u 下直接报错。
+        import re
+        hits = [line for line in SOURCE.read_text(encoding="utf-8").splitlines()
+                if re.search(r"\$[A-Za-z_][A-Za-z0-9_]*[^\x00-\x7f]", line)]
+        self.assertEqual(hits, [])
+
     def test_list_shows_presets(self):
         out = self.run_installer("--list")
         self.assertIn("preset core（2）", out)

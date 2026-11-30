@@ -232,7 +232,7 @@ if printf '%s\n' "$PLAN" | grep -q "^DEP	"; then
       LINKED=$((LINKED+1))
     done
     [ "$UNINSTALL" = 0 ] && [ "$want" = 1 ] || continue
-    if [ -d "$src" ]; then echo "  = ${name}：源已就位 $src（供 ${usedby} 读取）"
+    if [ -d "$src" ]; then echo "  = ${name}：源已就位 ${src}（供 ${usedby} 读取）"
     else echo "  ! ${name}：未找到 ${src}。需要时执行：git clone $repo \"$src\""; MISSING=$((MISSING+1)); fi
   done <<PLAN_EOF
 $PLAN
