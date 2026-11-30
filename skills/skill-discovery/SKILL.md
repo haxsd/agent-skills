@@ -54,7 +54,7 @@ done
 
 ## 检索
 
-只看启用项（`state` 为 `active`）。归档项在 `archive/` 下，只作维护参考，不加载；外部项（`external`）是独立仓库，路径见 `<ROOT>/external.json`。
+只看启用项（`state` 为 `active`）。归档项在 `archive/` 下，只作维护参考，不加载；外部项（`external`）是独立仓库，路径见 `<ROOT>/external.json`；其中 `"link": false` 的是只读依赖（如 reverse-skills），不单独加载，改用 `usedBy` 里的入口技能（如 `reverse-skill`）。
 
 按关键词在 `name`、`summary`、`uniqueValue`、`scenarios` 里搜，输出名字和一句话摘要：
 

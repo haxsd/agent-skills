@@ -65,10 +65,14 @@ presets = manifest.get("presets", {})
 entries = {e["name"]: e for e in manifest.get("skills", [])}
 names = sorted(d for d in os.listdir(os.path.join(repo, "skills")) if os.path.isdir(os.path.join(repo, "skills", d)))
 externals = [e for e in load("external.json", []) if e.get("name") and e.get("path")]
+# link=false：只读依赖，由 usedBy 里的入口技能按固定路径读取，不挂进技能目录。
+deps = [e for e in externals if e.get("link") is False]
+externals = [e for e in externals if e.get("link") is not False]
 if list_mode:
     for key, members in presets.items(): print(f"LIST\tpreset {key}（{len(members)}）：{', '.join(members)}")
     print(f"LIST\t全部启用技能（{len(names)}）：{', '.join(names)}")
     print(f"LIST\t外部技能：{', '.join(e['name'] for e in externals) or '无'}")
+    for e in deps: print(f"LIST\t只读依赖：{e['name']}（供 {', '.join(e.get('usedBy', []))} 读取，不挂进技能目录）")
     sys.exit(0)
 wanted = [x for x in re.split(r"[,\s]+", only) if x]
 if preset and wanted: sys.exit("--preset 与 --only 不能同时使用")
@@ -77,7 +81,7 @@ if preset and preset != "all":
     if preset not in presets: sys.exit(f"未知 preset：{preset}")
     wanted = list(presets[preset])
 if wanted:
-    known = set(names) | {e["name"] for e in externals}
+    known = set(names) | {e["name"] for e in externals} | {e["name"] for e in deps}
     unknown = [x for x in wanted if x not in known]
     if unknown: sys.exit("未知 skill：" + ", ".join(unknown))
     names = [n for n in names if n in wanted]
@@ -97,6 +101,9 @@ def expand(p):
     p = p.replace("\\", "/")
     if not os.path.isabs(p): p = os.path.join(repo, p)
     return os.path.abspath(p)
+for e in deps:
+    want = e["name"] in wanted or bool(set(e.get("usedBy", [])) & set(names))
+    print(f"DEP\t{e['name']}\t{expand(e['path'])}\t{int(want)}\t{e.get('repository', '')}\t{','.join(e.get('usedBy', []))}")
 for e in externals:
     print(f"EXT\t{e['name']}\t{expand(e['path'])}\t{' '.join(e.get('targets') or universal)}")
 PY
@@ -201,6 +208,32 @@ if printf '%s\n' "$PLAN" | grep -q "^EXT	"; then
       fi
       link_one "$dst" "$src" "$root.backup-$STAMP" "${name}（${t}）"
     done
+  done <<PLAN_EOF
+$PLAN
+PLAN_EOF
+  echo ""
+fi
+
+# ---------- 5. 只读依赖（link=false） ----------
+# 不挂链接；清理旧版本安装器留下的同名链接（只删链接，不碰真实目录和源）。
+# 入口技能在本次范围内而依赖缺失时，提示 clone 命令，不自动下载。
+if printf '%s\n' "$PLAN" | grep -q "^DEP	"; then
+  echo "[dependencies]"
+  while IFS="$(printf '\t')" read -r kind name src want repo usedby; do
+    [ "$kind" = DEP ] || continue
+    for t in $ALL_TARGETS; do
+      [ "$TARGET" = all ] || [ "$TARGET" = "$t" ] || continue
+      dst="$(target_dir "$t")/$name"
+      [ -L "$dst" ] || continue
+      old="$(readlink "$dst")"
+      [ "$old" = "$src" ] || [ "$(basename "$old")" = "$name" ] || continue
+      run rm "$dst"
+      echo "  - ${name}（${t}，旧链接；现在不再挂进技能目录）"
+      LINKED=$((LINKED+1))
+    done
+    [ "$UNINSTALL" = 0 ] && [ "$want" = 1 ] || continue
+    if [ -d "$src" ]; then echo "  = ${name}：源已就位 $src（供 ${usedby} 读取）"
+    else echo "  ! ${name}：未找到 ${src}。需要时执行：git clone $repo \"$src\""; MISSING=$((MISSING+1)); fi
   done <<PLAN_EOF
 $PLAN
 PLAN_EOF

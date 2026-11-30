@@ -13,11 +13,11 @@
   {
     "name": "reverse-skills",
     "path": "%USERPROFILE%\\tools\\reverse-skills",
-    "targets": [
-      "agents",
-      "cursor",
-      "claude"
+    "link": false,
+    "usedBy": [
+      "reverse-skill"
     ],
-    "note": "独立维护的逆向技能包（精简）。path 支持 %ENV%；默认 clone 到 tools/reverse-skills，只挂联接、不复制内容。也可用 REVERSE_SKILL_ROOT。"
+    "repository": "https://github.com/haxsd/reverse-skills.git",
+    "note": "独立维护的逆向技能包（精简），由 reverse-skill 入口按 REVERSE_SKILL_ROOT 或 ~/tools/reverse-skills 读取。link=false：安装器不挂进技能目录，只清理旧版联接并在缺失时提示 clone 命令。"
   }
 ]

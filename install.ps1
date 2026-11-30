@@ -118,6 +118,26 @@ if (Test-Path -LiteralPath $ExternalPath) {
     if ($entry.name -and $entry.path) { $externals += $entry }
   }
 }
+
+# StrictMode 下读不存在的属性会抛错，external.json 的可选字段统一走这里。
+function Get-OptionalProperty {
+  param($Object, [string]$Name)
+  $property = $Object.PSObject.Properties[$Name]
+  if ($property) { return $property.Value }
+  return $null
+}
+
+function Resolve-ExternalSource {
+  param($Entry)
+  $source = [Environment]::ExpandEnvironmentVariables($Entry.path)
+  if (-not [IO.Path]::IsPathRooted($source)) { $source = Join-Path $RepoRoot $source }
+  return [IO.Path]::GetFullPath($source)
+}
+
+# link=false 的外部项是「只读依赖」：由本仓某个入口技能（usedBy）按固定路径读取，
+# 不挂进任何技能目录。例：reverse-skills 由 reverse-skill 从 ~/tools/reverse-skills 读取。
+$dependencies = @($externals | Where-Object { (Get-OptionalProperty $_ 'link') -eq $false })
+$externals = @($externals | Where-Object { (Get-OptionalProperty $_ 'link') -ne $false })
 if ($Preset -and $Only) { throw "-Preset 与 -Only 不能同时使用" }
 # 默认只装核心集；全量安装需要显式 -Preset all。卸载默认清理全部本仓库联接。
 if (-not $Preset -and -not $Only) { $Preset = if ($Uninstall) { 'all' } else { 'core' } }
@@ -129,12 +149,15 @@ if ($Preset) {
   $Only = @($presetProperty.Value)
 }
 if ($Only) {
-  $known = @($names) + @($externals | Select-Object -ExpandProperty name)
+  $known = @($names) + @($externals | Select-Object -ExpandProperty name) + @($dependencies | Select-Object -ExpandProperty name)
   $unknown = @($Only | Where-Object { $_ -notin $known })
   if ($unknown.Count) { throw "未知 skill：$($unknown -join ', ')" }
   $names = @($names | Where-Object { $_ -in $Only })
   $externals = @($externals | Where-Object { $_.name -in $Only })
+  $requestedDependencies = @($Only)
 }
+
+if (-not (Test-Path variable:requestedDependencies)) { $requestedDependencies = @() }
 
 function Test-IsReparsePoint {
   param([string]$Path)
@@ -287,11 +310,9 @@ if ($externals.Count) {
   if ($externals.Count) {
     Write-Host "[external]"
     foreach ($ext in $externals) {
-      $externalSource = [Environment]::ExpandEnvironmentVariables($ext.path)
-      if (-not [IO.Path]::IsPathRooted($externalSource)) { $externalSource = Join-Path $RepoRoot $externalSource }
-      $externalSource = [IO.Path]::GetFullPath($externalSource)
+      $externalSource = Resolve-ExternalSource $ext
       if (-not (Test-Path -LiteralPath $externalSource)) { Write-Host "  ! $($ext.name)：源不存在 $externalSource"; $summary.missing++; continue }
-      $extTargets = if ($Target -ne 'all') { @($Target) } elseif ($Uninstall) { @($TargetDirs.Keys) } elseif ($ext.targets) { @($ext.targets) } else { $UniversalTargets }
+      $extTargets = if ($Target -ne 'all') { @($Target) } elseif ($Uninstall) { @($TargetDirs.Keys) } elseif (Get-OptionalProperty $ext 'targets') { @($ext.targets) } else { $UniversalTargets }
       foreach ($dirName in $extTargets) {
         if (-not $TargetDirs.Contains($dirName)) { continue }
         if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
@@ -336,6 +357,38 @@ if ($externals.Count) {
     }
     Write-Host ""
   }
+}
+
+# ---------- 5. 只读依赖（link=false） ----------
+# 不挂联接；清理旧版本安装器留下的同名联接（只删联接，不碰真实目录和源）。
+# 入口技能在本次范围内而依赖缺失时，提示 clone 命令，不自动下载。
+if ($dependencies.Count) {
+  Write-Host "[dependencies]"
+  foreach ($dep in $dependencies) {
+    $depSource = Resolve-ExternalSource $dep
+    foreach ($dirName in ($TargetDirs.Keys)) {
+      if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
+      $dst = Join-Path $TargetDirs[$dirName] $dep.name
+      if (-not (Test-IsReparsePoint $dst)) { continue }
+      $old = Get-LinkTarget $dst
+      if (-not $old) { continue }
+      $oldFull = [IO.Path]::GetFullPath($old)
+      if ($oldFull -ne $depSource -and (Split-Path -Leaf $oldFull) -ne $dep.name) { continue }
+      if ($DryRun) { Write-Host "  [dry-run] 删除旧联接 $($dep.name)（$dirName）" }
+      else { (Get-Item -LiteralPath $dst -Force).Delete(); Write-Host "  - $($dep.name)（$dirName，旧联接；现在不再挂进技能目录）" }
+      $summary.linked++
+    }
+    $usedBy = @(Get-OptionalProperty $dep 'usedBy')
+    $wanted = ($dep.name -in $requestedDependencies) -or (@($names | Where-Object { $_ -in $usedBy }).Count -gt 0)
+    if ($Uninstall -or -not $wanted) { continue }
+    if (Test-Path -LiteralPath $depSource) { Write-Host "  = $($dep.name)：源已就位 $depSource（供 $($usedBy -join ', ') 读取）" }
+    else {
+      $repoUrl = Get-OptionalProperty $dep 'repository'
+      Write-Host "  ! $($dep.name)：未找到 $depSource。需要时执行：git clone $repoUrl `"$depSource`""
+      $summary.missing++
+    }
+  }
+  Write-Host ""
 }
 
 Write-Host "----"

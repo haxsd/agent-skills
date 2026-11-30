@@ -29,9 +29,14 @@ class InstallShTests(unittest.TestCase):
         (self.external / "SKILL.md").write_text("external fixture")
         skills = [{"name": n, "defaultTargets": ["codex" if n == "codex-only" else "agents"]} for n in names]
         (self.repo / "manifest.json").write_text(json.dumps({"presets": {"core": ["example", "external-fixture"]}, "skills": skills}))
+        self.dependency = self.base / "dependency"
+        self.dependency.mkdir()
         (self.repo / "external.json").write_text(json.dumps([
-            {"name": "external-fixture", "path": "%INSTALL_TEST_EXTERNAL%", "targets": ["agents"]}]))
-        self.environment = os.environ | {"HOME": str(self.home), "INSTALL_TEST_EXTERNAL": str(self.external)}
+            {"name": "external-fixture", "path": "%INSTALL_TEST_EXTERNAL%", "targets": ["agents"]},
+            {"name": "dep-fixture", "path": "%INSTALL_TEST_DEP%", "link": False, "usedBy": ["example"],
+             "repository": "https://example.invalid/dep.git"}]))
+        self.environment = os.environ | {"HOME": str(self.home), "INSTALL_TEST_EXTERNAL": str(self.external),
+                                         "INSTALL_TEST_DEP": str(self.dependency)}
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -121,6 +126,32 @@ class InstallShTests(unittest.TestCase):
         out = self.run_installer()
         self.assertIn("源不存在", out)
         self.assertFalse(self.link("agents", "external-fixture").exists())
+
+    def test_dependency_is_never_linked_and_old_links_are_removed(self):
+        old = self.link("claude", "dep-fixture")
+        old.parent.mkdir(parents=True)
+        old.symlink_to(self.dependency)
+        real = self.link("cursor", "dep-fixture")
+        real.mkdir(parents=True)
+        out = self.run_installer()
+        self.assertFalse(old.is_symlink())
+        self.assertTrue(real.is_dir() and not real.is_symlink())
+        self.assertFalse(self.link("agents", "dep-fixture").exists())
+        self.assertIn("源已就位", out)
+        self.assertTrue(self.dependency.is_dir())
+
+    def test_missing_dependency_prints_clone_hint_only_when_user_in_scope(self):
+        shutil.rmtree(self.dependency)
+        self.assertIn("git clone https://example.invalid/dep.git", self.run_installer())
+        self.assertNotIn("dep-fixture", self.run_installer("--only", "xlsx"))
+
+    def test_uninstall_removes_old_dependency_links(self):
+        old = self.link("agents", "dep-fixture")
+        old.parent.mkdir(parents=True)
+        old.symlink_to(self.dependency)
+        self.run_installer("--uninstall")
+        self.assertFalse(old.is_symlink())
+        self.assertTrue(self.dependency.is_dir())
 
     def test_list_shows_presets(self):
         out = self.run_installer("--list")

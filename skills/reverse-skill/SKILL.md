@@ -9,7 +9,7 @@ description: 逆向工程技能路由包入口。用于 APK/Android、文件分�
 
 它本身不含逆向算法，而是一个**路由器**：把「用户任务」映射到正确的逆向方法论子技能，检查本机是否具备相应工具，然后按可复现的流程执行，而不是让模型凭空猜命令。
 
-本仓库内的这个 skill **只是路由入口**。真正的技能包体在独立仓 [haxsd/reverse-skills](https://github.com/haxsd/reverse-skills)（同 [toolkit-map](https://github.com/haxsd/toolkit-map) 外挂模式），必须通过下面的解析顺序定位，**不要**写死某台机器的绝对路径。
+本仓库内的这个 skill **只是路由入口**。真正的技能包体在独立仓 [haxsd/reverse-skills](https://github.com/haxsd/reverse-skills)，作为只读依赖 clone 到 `~/tools/reverse-skills`（`install.ps1` / `install.sh` 不把它挂进技能目录，缺失时只打印 clone 命令），必须通过下面的解析顺序定位，**不要**写死某台机器的绝对路径。
 
 ## 技能包本体与本仓分工
 

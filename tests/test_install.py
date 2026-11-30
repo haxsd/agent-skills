@@ -30,9 +30,14 @@ class InstallerTests(unittest.TestCase):
         (self.repo / "manifest.json").write_text(json.dumps({
             "presets": {"core": ["example"]},
             "skills": [{"name": n, "defaultTargets": ["codex"]} for n in names]}))
+        self.dependency = self.base / "dependency"
+        self.dependency.mkdir()
         (self.repo / "external.json").write_text(json.dumps([
-            {"name": "external-fixture", "path": "%INSTALL_TEST_EXTERNAL%", "targets": ["agents"]}]))
-        self.environment = os.environ | {"USERPROFILE": str(self.profile), "INSTALL_TEST_EXTERNAL": str(self.external)}
+            {"name": "external-fixture", "path": "%INSTALL_TEST_EXTERNAL%", "targets": ["agents"]},
+            {"name": "dep-fixture", "path": "%INSTALL_TEST_DEP%", "link": False, "usedBy": ["example"],
+             "repository": "https://example.invalid/dep.git"}]))
+        self.environment = os.environ | {"USERPROFILE": str(self.profile), "INSTALL_TEST_EXTERNAL": str(self.external),
+                                         "INSTALL_TEST_DEP": str(self.dependency)}
 
     def tearDown(self):
         # Remove junctions themselves, never recursively traverse their sources.
@@ -131,6 +136,37 @@ class InstallerTests(unittest.TestCase):
         self.run_installer("-Preset", "typo", expected=1)
         self.run_installer("-Preset", "core", "-Only", "example", expected=1)
         self.assertTrue(all(not (self.profile / p).exists() for p in (".codex", ".agents", "tools")))
+
+    def make_junction(self, path, target):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        command = f"New-Item -ItemType Junction -Path '{path}' -Target '{target}' | Out-Null"
+        subprocess.run([SHELL, "-NoProfile", "-Command", command], check=True, env=self.environment, capture_output=True)
+
+    def test_dependency_is_never_linked_and_old_junctions_are_removed(self):
+        old = self.profile / ".claude/skills/dep-fixture"
+        self.make_junction(old, self.dependency)
+        real = self.profile / ".cursor/skills/dep-fixture"
+        real.mkdir(parents=True)
+        out = self.run_installer("-Target", "claude")
+        self.assertFalse(old.exists() or old.is_junction())
+        self.assertIn("源已就位", out)
+        self.run_installer()
+        self.assertTrue(real.is_dir() and not real.is_junction())
+        self.assertFalse((self.profile / ".agents/skills/dep-fixture").exists())
+        self.assertTrue(self.dependency.is_dir())
+
+    def test_missing_dependency_prints_clone_hint(self):
+        self.dependency.rmdir()
+        out = self.run_installer("-Target", "codex")
+        self.assertIn("git clone https://example.invalid/dep.git", out)
+        self.assertNotIn("dep-fixture", self.run_installer("-Only", "xlsx", "-Target", "codex"))
+
+    def test_uninstall_removes_old_dependency_junctions(self):
+        old = self.profile / ".agents/skills/dep-fixture"
+        self.make_junction(old, self.dependency)
+        self.run_installer("-Uninstall")
+        self.assertFalse(old.exists() or old.is_junction())
+        self.assertTrue(self.dependency.is_dir())
 
     def test_external_source_equal_destination_is_preserved(self):
         target = self.profile / ".codex/skills/external-fixture"

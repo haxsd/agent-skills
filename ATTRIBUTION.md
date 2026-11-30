@@ -303,7 +303,7 @@ reverse-skills · 外部 · **本仓原创**
 本仓贡献：
 - 独立仓维护精简逆向方法论（路由/授权/分诊/Android）；本仓只登记外部入口。
 
-原创作品在独立仓库维护；本仓只登记外部入口和安装目标，不复制技能内容。上游改编说明见该仓 ATTRIBUTION.md / NOTICE。
+原创作品在独立仓库维护；本仓只登记为 link=false 的只读依赖（由 reverse-skill 读取），不复制技能内容、不挂进技能目录。上游改编说明见该仓 ATTRIBUTION.md / NOTICE。
 
 ## writing-skills
 

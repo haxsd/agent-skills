@@ -22,7 +22,7 @@ Windows 用 `install.ps1`（目录联接），Linux / macOS 用 `install.sh`（�
 ./install.sh --list        # 查看 presets 与全部启用技能
 ```
 
-`core` 当前包含 16 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`minimal-change`、`code-review`、`finishing-a-development-branch`、`gh-fix-ci`、`windows-powershell-safe`、`env-doctor`、`waiting-and-async`、`toolkit-map`、`reverse-skill`、`reverse-skills`、`skill-discovery`。
+`core` 当前包含 15 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`minimal-change`、`code-review`、`finishing-a-development-branch`、`gh-fix-ci`、`windows-powershell-safe`、`env-doctor`、`waiting-and-async`、`toolkit-map`、`reverse-skill`、`skill-discovery`。
 
 全量安装要显式指定：`.\install.ps1 -Preset all` / `./install.sh --preset all`。`-Preset` 与 `-Only` 互斥；`presets` 只是推荐组合，实际落到哪些平台仍由各技能的 `defaultTargets` 决定。核心集适合作为新机器的默认安装，不再全量挂载几十个领域技能。
 
@@ -68,7 +68,15 @@ Windows 用 `install.ps1`（目录联接），Linux / macOS 用 `install.sh`（�
 
 ## 外部技能
 
-toolkit-map 独立维护，仅在 `external.json` 登记，不把副本并入此仓库。默认路径是 `%USERPROFILE%\Projects\toolkit-map`，请按实际源目录配置；源不存在时会报告并跳过，不会自动下载。reverse-skills 同理，默认 `%USERPROFILE%\tools\reverse-skills`。
+toolkit-map 独立维护，仅在 `external.json` 登记，不把副本并入此仓库。默认路径是 `%USERPROFILE%\Projects\toolkit-map`，请按实际源目录配置；源不存在时会报告并跳过，不会自动下载。
+
+reverse-skills 是另一种登记：`"link": false` 的只读依赖。它不挂进任何技能目录，由核心集里的 `reverse-skill` 入口按 `REVERSE_SKILL_ROOT` 或 `~/tools/reverse-skills` 读取。需要逆向时自己 clone 一次：
+
+```bash
+git clone https://github.com/haxsd/reverse-skills.git ~/tools/reverse-skills
+```
+
+安装 `reverse-skill` 时，安装器会检查这个目录：存在就报「源已就位」，缺失就打印上面的 clone 命令，不自动下载。旧版本安装器曾把 reverse-skills 挂成 `~/.agents/skills/reverse-skills` 等链接；现在每次安装或卸载都会删掉这些旧链接（只删链接，不动 `~/tools/reverse-skills` 和真实目录）。
 
 `path` 支持绝对路径、仓库相对路径、`%ENV%` 环境变量；`install.sh` 把 `%USERPROFILE%` 换成 `$HOME`，反斜杠换成 `/`。例如：
 

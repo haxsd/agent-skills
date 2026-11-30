@@ -22,4 +22,5 @@
 
 - 核心集定义在 `manifest.json` 的 `presets.core`，`install.ps1` / `install.sh` 不带参数时安装它；全量要显式 `-Preset all` / `--preset all`。
 - 其余技能留在仓库，由 `skill-discovery` 检索后直接读取；不复制、不默认安装。
+- `external.json` 里 `"link": false` 的项（reverse-skills）是只读依赖：不挂进技能目录，由 `usedBy` 的入口技能按固定路径读取。
 - 新增技能默认不进核心集。只有日常编码流程必需、几乎每次任务都会触发的技能才考虑加入；领域能力优先按需加载。

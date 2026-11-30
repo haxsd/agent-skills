@@ -46,7 +46,7 @@ scripts/   repository checks and generators
 tests/     offline regression tests
 ```
 
-`catalog.json` holds human judgments, `manifest.json` defines install targets, `external.json` registers the independently maintained [toolkit-map](https://github.com/haxsd/toolkit-map) and [reverse-skills](https://github.com/haxsd/reverse-skills).
+`catalog.json` holds human judgments, `manifest.json` defines install targets, `external.json` registers the independently maintained [toolkit-map](https://github.com/haxsd/toolkit-map) (linked into skill directories) and [reverse-skills](https://github.com/haxsd/reverse-skills) (not linked; clone it to `~/tools/reverse-skills` and the `reverse-skill` entry reads it).
 
 ## Maintenance
 
