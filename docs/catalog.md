@@ -2,7 +2,7 @@
 
 由 `catalog.json` 和 `scripts/audit_skills.py` 生成。
 
-审查日期：2026-11-10。57 个启用 + 11 个归档 + 2 个外部入口。
+审查日期：2026-11-10。58 个启用 + 11 个归档 + 2 个外部入口。
 `baselineCommit`（`f4d28cf7c0ff98f38793060a8511f4c05b71512b`）是早期审查锚点，不是当前 main HEAD。
 
 分类是逻辑索引，保留平铺目录，兼容现有安装器。状态描述仓库当前布局，动作是审查建议，不会自动移动/卸载。
@@ -85,6 +85,7 @@
 | [banner-design](../archive/skills/banner-design/SKILL.md) | 归档 | 第三方引入 | 中 | 依赖外部环境 | 维持归档 | P1 |
 | [web-design-guidelines](../skills/web-design-guidelines/SKILL.md) | 启用 | 原创改进（基于上游） | 中 | 条件可用 | 保留 | P1 |
 | [excalidraw-diagrams](../skills/excalidraw-diagrams/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P2 |
+| [frontend-taste](../skills/frontend-taste/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 
 ## 写作与内容
 

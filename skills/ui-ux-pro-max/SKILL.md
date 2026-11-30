@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pro-max
-description: "Searchable local UI/UX design intelligence for web, mobile, and desktop. Use before choosing visual direction, palettes, typography, stack guidance, or accessibility checks. Returns recommendations from bundled data; use ui-styling for React/Tailwind implementation, design-system for token systems, and web-design-guidelines for final standards review."
+description: "Searchable local UI/UX design intelligence for web, mobile, and desktop. Use before choosing visual direction, palettes, typography, stack guidance, or accessibility checks. Returns recommendations from bundled data; use frontend-taste to commit to a visual direction, build the page and screenshot-check it, ui-styling for React/Tailwind implementation, design-system for token systems, and web-design-guidelines for final standards review."
 ---
 # ui-ux-pro-max
 
@@ -12,6 +12,9 @@ bundled data.
 
 - This is a search and recommendation skill, not a code generator or a
   substitute for project-specific design judgment.
+- To commit to one visual direction, avoid generic "AI-made" layouts and
+  screenshot-check the rendered page, use `frontend-taste`; this skill can
+  supply candidate palettes and type first.
 - For React/Tailwind/shadcn implementation, use `ui-styling`.
 - For token architecture and slide systems, use `design-system`.
 - For brand governance and campaign assets, use `brand` or `design`.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-11-10",
   "baselineCommit": "f4d28cf7c0ff98f38793060a8511f4c05b71512b",
-  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。",
+  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。 2026-11-30 新增 frontend-taste（改编自 google-gemini/demolab 的 gemini-frontend-design，Apache-2.0），不进核心集；ui-ux-pro-max、ui-styling、web-design-guidelines 补写分工。",
   "categories": [
     {
       "id": "requirements-planning",
@@ -2583,6 +2583,44 @@
         {
           "file": "UPSTREAM.json",
           "text": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+        }
+      ]
+    },
+    {
+      "name": "frontend-taste",
+      "category": "design",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "做或改网页、Web 应用界面时先按主题定视觉方向、首屏按页面类型选，守字体纪律和反「AI 味」清单，交付前用浏览器截桌面与 390x844 手机图自检再改一轮。",
+      "uniqueValue": "填补「做页面时有审美」的空缺：ui-ux-pro-max 只查数据、ui-styling 只管 React/Tailwind 落地、web-design-guidelines 只查规范合规；本技能管视觉方向、反套路硬清单和渲染截图自检，截图复用 webapp-testing。",
+      "issues": [
+        "未做模型行为对照评估；上游自报的偏好胜率针对 Gemini 模型且方法未公开，不能当作本仓收益。",
+        "截图自检依赖宿主有 Python Playwright；没有时只能照清单检查代码。"
+      ],
+      "improvements": [
+        "积累几组前后对照：同一需求有无本技能的首屏截图，看反套路规则是否真的生效。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "用户要一个产品落地页，没指定风格：从产品材质和受众定配色，首屏不用左右对半模板，交付前截桌面与手机图并修掉横向溢出。",
+        "用户要一个数据看板：一打开直接进工作区，不放营销横幅，正文字号不超过 4 档。",
+        "用户嫌现有页面太像 AI 做的：去掉标题上方小标签、装饰徽章、卡片套卡片和米色加锈红配色，再截图确认。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "name: frontend-taste"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "## 5. 交付前清单与整页截图自检"
+        },
+        {
+          "file": "UPSTREAM.json",
+          "text": "6a5e364114af46a31afd64f833a41e3d83271da6"
         }
       ]
     }

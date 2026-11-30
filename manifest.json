@@ -419,6 +419,13 @@
       "defaultTargets": [
         "agents"
       ]
+    },
+    {
+      "name": "frontend-taste",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
     }
   ]
 }

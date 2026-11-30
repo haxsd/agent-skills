@@ -1,6 +1,6 @@
 ---
 name: ui-styling
-description: Implement accessible web interfaces with shadcn/ui, Radix UI, and Tailwind CSS. Use for component composition, responsive layouts, themes, dark mode, Tailwind configuration, and design-token integration in existing React projects. Do not use for brand strategy, visual artwork, slide decks, or framework-agnostic UI research.
+description: Implement accessible web interfaces with shadcn/ui, Radix UI, and Tailwind CSS. Use for component composition, responsive layouts, themes, dark mode, Tailwind configuration, and design-token integration in existing React projects. Do not use for brand strategy, visual artwork, slide decks, or framework-agnostic UI research; for the page's visual direction, anti-generic rules and screenshot self-check use frontend-taste.
 argument-hint: "[component or layout]"
 license: MIT
 metadata:
@@ -19,6 +19,9 @@ Tailwind CSS. Design strategy and non-code visual assets have separate owners.
   shadcn/ui or Tailwind.
 - For design research, palettes, typography, and UX checklists, use
   `ui-ux-pro-max`.
+- For the visual direction, anti-generic layout rules and the rendered
+  screenshot check, use `frontend-taste`; this skill implements its choices
+  in components.
 - For token architecture, use `design-system`; this skill consumes those
   tokens.
 - For brand governance, posters, artwork, and campaign assets, use `brand` or

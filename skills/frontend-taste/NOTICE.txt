@@ -1,0 +1,11 @@
+frontend-taste 改编自 Google Gemini 团队 demolab 仓库的 gemini-frontend-design 技能：
+https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6/skills/gemini-frontend-design
+
+Copyright 2026 Google LLC（按上游 CONTRIBUTING 约定的版权头）. Licensed under the Apache License, Version 2.0；完整文本见 LICENSE.txt。
+
+修改（agent-skills contributors，2026）：
+- 中文改写并改名为 frontend-taste，保留视觉方向、首屏形式、字体纪律、图像与动效、反套路清单和交付前清单的全部核心规则。
+- 去掉只针对 Gemini 模型的说法和宿主专属生图工具名；生图改为可选，没有时用 SVG/CSS 或用户素材。
+- 截图自检落到本仓 webapp-testing 的 Playwright，补最小截图示例与横向溢出检查；补与 ui-ux-pro-max、ui-styling、design-system、web-design-guidelines、design、canvas-design 的分工。
+本仓修改部分 Copyright 2026 agent-skills contributors，同样按 Apache-2.0 提供。
+与 Google 无隶属、背书或认证关系；上游声明其不是 Google 官方支持的产品。

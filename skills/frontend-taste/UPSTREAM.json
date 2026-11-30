@@ -1,0 +1,15 @@
+{
+  "name": "frontend-taste",
+  "repository": "https://github.com/google-gemini/demolab",
+  "commit": "6a5e364114af46a31afd64f833a41e3d83271da6",
+  "path": "skills/gemini-frontend-design",
+  "license": "Apache-2.0",
+  "author": "Google Gemini",
+  "retrievedAt": "2026-11-30",
+  "modifications": [
+    "中文改写并改名为 frontend-taste；保留视觉方向、首屏形式、字体纪律、图像与动效、反套路清单和交付前清单的全部核心规则。",
+    "去掉只针对 Gemini 模型的说法与宿主专属生图工具名；生图改为可选，没有时用 SVG/CSS 或用户素材。",
+    "截图自检改用本仓 webapp-testing 的 Playwright（桌面逐屏 + 390x844 手机，查横向溢出），补与相邻设计技能的分工。"
+  ],
+  "validation": "内容审阅与 skill-scanner 只读扫描；未做模型行为对照评估，上游自报的偏好胜率未引用。"
+}

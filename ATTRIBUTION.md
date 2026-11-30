@@ -843,3 +843,17 @@ UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的
 - 加入瘦身原则（有用功能与修复全留，只砍明显多余的防御代码和凑数测试，拿不准就保留）与收尾风险说明；去掉 Claude Code 专属命令、状态栏、hooks、看板与统计。
 
 基于 DietrichGebert/ponytail 核心技能（MIT）的原创改进；上游 ponytail-review 的精简角度并入 code-review/references/lean-review.md。
+
+## frontend-taste
+
+[frontend-taste](skills/frontend-taste/SKILL.md) · 启用 · **原创改进（基于上游）**
+
+原创贡献者：agent-skills contributors。
+- 上游：[Google Gemini](https://github.com/google-gemini/demolab)；许可：Apache-2.0；固定版本：`6a5e364114af46a31afd64f833a41e3d83271da6`。详情：[skills/frontend-taste/UPSTREAM.json](skills/frontend-taste/UPSTREAM.json)。
+- 来源：[Google Gemini](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6/skills/gemini-frontend-design)；许可：Apache-2.0（上游已核验）；收录版本：6a5e364114af46a31afd64f833a41e3d83271da6。
+
+本仓贡献：
+- 中文改写为宿主中立的前端审美流程：保留视觉方向、首屏形式、字体纪律、图像与动效、反套路清单和交付前清单的全部核心规则，去掉只针对 Gemini 模型的说法与宿主专属生图工具名。
+- 生图改为可选（没有时用 SVG/CSS 或用户素材）；截图自检落到 webapp-testing 的 Playwright（桌面逐屏 + 390x844 手机，查横向溢出），并与 ui-ux-pro-max、ui-styling、design-system、web-design-guidelines、design、canvas-design 分工。
+
+基于 google-gemini/demolab gemini-frontend-design（Apache-2.0）的原创改进；上游自报的偏好胜率方法未公开，本仓不引用。

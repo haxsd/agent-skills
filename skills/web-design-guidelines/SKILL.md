@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Audit UI code against the current Web Interface Guidelines. Use for accessibility, interaction, responsive-layout, and UX compliance review. Requires network access to fetch the canonical rule text; if unavailable, report that compliance cannot be verified rather than inventing rules.
+description: Audit UI code against the current Web Interface Guidelines. Use for accessibility, interaction, responsive-layout, and UX compliance review; for visual taste and layout direction use frontend-taste. Requires network access to fetch the canonical rule text; if unavailable, report that compliance cannot be verified rather than inventing rules.
 metadata:
   author: vercel
   version: "1.1.0"
