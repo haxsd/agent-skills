@@ -38,7 +38,7 @@ class InstallShTests(unittest.TestCase):
 
     def run_installer(self, *args, expected=0):
         result = subprocess.run([BASH, str(self.repo / "install.sh"), *args], env=self.environment,
-                                text=True, encoding="utf-8", capture_output=True, timeout=30)
+                                text=True, encoding="utf-8", errors="replace", capture_output=True, timeout=30)
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return result.stdout
 

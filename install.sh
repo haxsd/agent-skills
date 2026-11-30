@@ -52,7 +52,7 @@ target_dir() {
 ALL_TARGETS="agents cursor devin claude codex"
 
 # 读 JSON：输出「库内技能<TAB>目标列表」「ext<TAB>名字<TAB>源路径<TAB>目标列表」。
-# external.json 的 path 按 Windows 写法登记：%USERPROFILE% 映射到 $HOME，其余 %VAR% 取环境变量，反斜杠转成 /。
+# external.json 的 path 按 Windows 写法登记：%USERPROFILE% 映射到 ${HOME}，其余 %VAR% 取环境变量，反斜杠转成 /。
 PLAN="$(python3 - "$REPO" "$ONLY" "$PRESET" "$UNINSTALL" "$LIST" <<'PY'
 import json, os, re, sys
 repo, only, preset, uninstall, list_mode = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1", sys.argv[5] == "1"
@@ -117,7 +117,7 @@ link_one() {
     if is_ours "$dst" "$src"; then run rm "$dst"; [ "$DRY" = 1 ] || echo "  已删除链接 $label"; LINKED=$((LINKED+1)); fi
     return
   fi
-  if is_ours "$dst" "$src"; then echo "  = $label（已就位）"; SKIPPED=$((SKIPPED+1)); return; fi
+  if is_ours "$dst" "$src"; then echo "  = ${label}（已就位）"; SKIPPED=$((SKIPPED+1)); return; fi
   if [ -L "$dst" ]; then
     run rm "$dst"
   elif [ -e "$dst" ]; then
@@ -191,15 +191,15 @@ if printf '%s\n' "$PLAN" | grep -q "^EXT	"; then
   echo "[external]"
   while IFS="$(printf '\t')" read -r kind name src targets; do
     [ "$kind" = EXT ] || continue
-    if [ ! -e "$src" ]; then echo "  ! $name：源不存在 $src"; MISSING=$((MISSING+1)); continue; fi
+    if [ ! -e "$src" ]; then echo "  ! ${name}：源不存在 $src"; MISSING=$((MISSING+1)); continue; fi
     if [ "$TARGET" != all ]; then targets="$TARGET"; elif [ "$UNINSTALL" = 1 ]; then targets="$ALL_TARGETS"; fi
     for t in $targets; do
       root="$(target_dir "$t")"; [ -n "$root" ] || continue
       dst="$root/$name"
       if [ "$(cd "$src" 2>/dev/null && pwd -P)" = "$(cd "$dst" 2>/dev/null && pwd -P)" ] && [ ! -L "$dst" ]; then
-        echo "  = $name（源已在目标目录，保留真实目录）"; SKIPPED=$((SKIPPED+1)); continue
+        echo "  = ${name}（源已在目标目录，保留真实目录）"; SKIPPED=$((SKIPPED+1)); continue
       fi
-      link_one "$dst" "$src" "$root.backup-$STAMP" "$name（$t）"
+      link_one "$dst" "$src" "$root.backup-$STAMP" "${name}（${t}）"
     done
   done <<PLAN_EOF
 $PLAN
