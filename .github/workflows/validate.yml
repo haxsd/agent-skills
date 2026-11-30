@@ -75,6 +75,24 @@ jobs:
           for f in $(git ls-files '*.sh'); do bash -n "$f" || { echo "::error::bash 语法检查失败: $f"; exit 1; }; done
           echo "所有 .sh 通过 bash -n；可执行位由 git 检出恢复"
 
+  installer-macos:
+    name: install.sh on macOS
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      # macOS 自带 bash 3.2 与 BSD 工具链；install.sh 必须在这上面直接能跑。
+      - name: Installer regression on macOS (system bash)
+        run: |
+          bash --version | head -1
+          bash -n install.sh
+          python3 -m unittest discover -s tests -p 'test_install_sh.py' -v
+
   records-guard:
     name: Public repo hygiene
     runs-on: ubuntu-latest

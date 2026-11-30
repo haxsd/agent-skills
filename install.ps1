@@ -26,8 +26,9 @@
   只处理指定名字的 skill，便于灰度。
 
 .PARAMETER Preset
-  安装 manifest.json 里 presets 定义的推荐组合（例如 core = 常驻核心集）。
-  与 -Only 互斥。
+  安装 manifest.json 里 presets 定义的推荐组合。不带 -Only/-Preset 时默认 core（常驻核心集）；
+  -Preset all 安装 skills/ 下全部启用技能与 external.json 登记的外部技能。与 -Only 互斥。
+  -Uninstall 不带 -Only/-Preset 时删除本仓库建立的全部联接。
 
 .PARAMETER DryRun
   只打印将要做什么，不落盘。
@@ -38,7 +39,9 @@
 .EXAMPLE
   .\install.ps1 -DryRun
 .EXAMPLE
-  .\install.ps1 -Preset core
+  .\install.ps1
+.EXAMPLE
+  .\install.ps1 -Preset all
 .EXAMPLE
   .\install.ps1 -Only systematic-debugging,writing-plans
 .EXAMPLE
@@ -115,8 +118,12 @@ if (Test-Path -LiteralPath $ExternalPath) {
     if ($entry.name -and $entry.path) { $externals += $entry }
   }
 }
+if ($Preset -and $Only) { throw "-Preset 与 -Only 不能同时使用" }
+# 默认只装核心集；全量安装需要显式 -Preset all。卸载默认清理全部本仓库联接。
+if (-not $Preset -and -not $Only) { $Preset = if ($Uninstall) { 'all' } else { 'core' } }
+$Scope = if ($Only) { "-Only $($Only -join ',')" } else { "preset $Preset" }
+if ($Preset -eq 'all') { $Preset = $null }
 if ($Preset) {
-  if ($Only) { throw "-Preset 与 -Only 不能同时使用" }
   $presetProperty = if ($Manifest.presets) { $Manifest.presets.PSObject.Properties[$Preset] } else { $null }
   if (-not $presetProperty) { throw "未知 preset：$Preset" }
   $Only = @($presetProperty.Value)
@@ -157,6 +164,7 @@ $summary = [ordered]@{ linked = 0; skipped = 0; backedUp = 0; missing = 0 }
 Write-Host ""
 Write-Host "仓库:   $RepoRoot"
 Write-Host "模式:   $(if ($Uninstall) { '卸载' } elseif ($DryRun) { '演练' } else { '安装' })"
+Write-Host "范围:   $Scope"
 Write-Host ""
 
 # ---------- 1. shared/ ----------
@@ -231,7 +239,8 @@ foreach ($dirName in ($TargetDirs.Keys)) {
     }
 
     # -Target all 时按 manifest 各就各位；显式指定 -Target 时以命令行为准。
-    if ($Target -eq 'all' -and ($effective -notcontains $dirName)) { continue }
+    # 卸载时每个平台目录都查一遍：只删指向本仓库的联接，不受 manifest 默认目标限制。
+    if ($Target -eq 'all' -and -not $Uninstall -and ($effective -notcontains $dirName)) { continue }
 
     $src = Join-Path $SkillsRoot $name
     $dst = Join-Path $root $name
@@ -282,7 +291,7 @@ if ($externals.Count) {
       if (-not [IO.Path]::IsPathRooted($externalSource)) { $externalSource = Join-Path $RepoRoot $externalSource }
       $externalSource = [IO.Path]::GetFullPath($externalSource)
       if (-not (Test-Path -LiteralPath $externalSource)) { Write-Host "  ! $($ext.name)：源不存在 $externalSource"; $summary.missing++; continue }
-      $extTargets = if ($Target -ne 'all') { @($Target) } elseif ($ext.targets) { @($ext.targets) } else { $UniversalTargets }
+      $extTargets = if ($Target -ne 'all') { @($Target) } elseif ($Uninstall) { @($TargetDirs.Keys) } elseif ($ext.targets) { @($ext.targets) } else { $UniversalTargets }
       foreach ($dirName in $extTargets) {
         if (-not $TargetDirs.Contains($dirName)) { continue }
         if ($Target -ne 'all' -and $Target -ne $dirName) { continue }

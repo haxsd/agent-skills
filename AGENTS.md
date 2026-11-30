@@ -20,6 +20,6 @@
 
 默认按「核心集常驻 + 按需检索」描述安装，不要求全量安装：
 
-- 核心集定义在 `manifest.json` 的 `presets.core`，用 `install.ps1 -Preset core` 安装。
+- 核心集定义在 `manifest.json` 的 `presets.core`，`install.ps1` / `install.sh` 不带参数时安装它；全量要显式 `-Preset all` / `--preset all`。
 - 其余技能留在仓库，由 `skill-discovery` 检索后直接读取；不复制、不默认安装。
 - 新增技能默认不进核心集。只有日常编码流程必需、几乎每次任务都会触发的技能才考虑加入；领域能力优先按需加载。

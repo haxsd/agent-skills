@@ -10,22 +10,27 @@
 - **11 个归档技能**：历史技能与草稿放在 `archive/`，默认不安装，可作维护参考。
 - **目录索引**：分类、价值判断与升级建议写入 `catalog.json`，人读版本见[分类目录](docs/catalog.md)。
 - **来源可溯**：每项技能登记来源（第三方引入 / 原创 / 原创改进 / 待核验）与许可证，见[署名说明](ATTRIBUTION.md)与[逐项来源登记](docs/sources/skill-provenance.json)。
-- **可卸载安装**：`install.ps1` 用目录联接把技能挂到各 agent 目录，仓库保存内容，卸载只删联接、保留真实目录。
+- **可卸载安装**：`install.ps1`（Windows 目录联接）和 `install.sh`（Linux / macOS 符号链接）把技能挂到各 agent 目录，仓库保存内容，卸载只删联接、保留真实目录。
 
 ## 安装
 
-仓库是收藏集，不要求全部安装。推荐本地只常驻核心集，其余交给 `skill-discovery` 按需检索：
+仓库是收藏集，不要求全部安装。安装器默认只装核心集，其余交给 `skill-discovery` 按需检索。Windows 用 `install.ps1`，Linux / macOS 用 `install.sh`，参数一一对应：
 
 ```powershell
-.\install.ps1 -Preset core -DryRun
-.\install.ps1 -Preset core
+.\install.ps1 -DryRun
+.\install.ps1
 ```
 
-核心集（`manifest.json` 的 `presets.core`）包含需求分流、最小改动、调试、测试、计划、审查与交付等常驻流程，以及 `skill-discovery`。它在任务超出常驻能力时检索本仓目录，只加载匹配的 `SKILL.md`，不复制、不安装。单个技能按需加装：
+```bash
+./install.sh --dry-run
+./install.sh
+```
+
+核心集（`manifest.json` 的 `presets.core`）包含需求分流、最小改动、调试、测试、计划、审查与交付等常驻流程，以及 `skill-discovery`。它在任务超出常驻能力时检索本仓目录，只加载匹配的 `SKILL.md`，不复制、不安装。单个技能按需加装，全量安装要显式指定：
 
 ```powershell
-.\install.ps1 -Only pdf-toolkit -DryRun
 .\install.ps1 -Only pdf-toolkit
+.\install.ps1 -Preset all
 ```
 
 完整安装、卸载与外部源配置见[安装指南](docs/guides/installation.md)。[DeepSeek API 助手](skills/deepseek-subagent-orchestration/SKILL.md)保留当前 GPT 主代理，在用户明确要求 DeepSeek 委派时把独立工作块交给自己的 `deepseek-flash` API；需要 Codex CLI 进程和完整本机工具链时改用 `deepseek-subagents`，两条路线互斥。

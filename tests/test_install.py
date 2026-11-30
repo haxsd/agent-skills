@@ -110,6 +110,23 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(target.resolve(), (self.repo / "skills/example").resolve())
         self.assertFalse((self.profile / ".codex/skills/xlsx").exists())
 
+    def test_no_arguments_install_core_preset_only(self):
+        self.run_installer("-Target", "codex")
+        self.assertEqual((self.profile / ".codex/skills/example").resolve(), (self.repo / "skills/example").resolve())
+        self.assertFalse((self.profile / ".codex/skills/xlsx").exists())
+        self.assertFalse((self.profile / "tools/shared").exists())
+
+    def test_preset_all_installs_everything_and_bare_uninstall_removes_it(self):
+        self.run_installer("-Preset", "all", "-Target", "codex")
+        for name in ("example", "token-efficient-workflow", "xlsx", "external-fixture"):
+            self.assertTrue((self.profile / ".codex/skills" / name).exists(), name)
+        self.assertEqual((self.profile / "tools/shared").resolve(), (self.repo / "shared").resolve())
+        self.run_installer("-Uninstall")
+        self.assertEqual(list((self.profile / ".codex/skills").iterdir()), [])
+        self.assertFalse((self.profile / "tools/shared").exists())
+        self.assertTrue((self.repo / "skills/xlsx/SKILL.md").exists())
+        self.assertTrue((self.external / "SKILL.md").exists())
+
     def test_preset_rejects_unknown_and_only(self):
         self.run_installer("-Preset", "typo", expected=1)
         self.run_installer("-Preset", "core", "-Only", "example", expected=1)

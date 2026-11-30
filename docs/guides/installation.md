@@ -5,20 +5,26 @@
 - **常驻核心集**：安装 `manifest.json` 里的 `presets.core`，覆盖日常编码流程。
 - **按需使用**：其余技能留在仓库，由 `skill-discovery` 检索后直接读取 `SKILL.md`，或临时 `-Only` 安装。
 
-安装器使用目录联接：仓库保存内容，平台目录保存联接。现有真实目录会先备份；卸载只删除指向本仓库或已登记外部源的联接，保留真实内容。
+Windows 用 `install.ps1`（目录联接），Linux / macOS 用 `install.sh`（符号链接，需要 bash 和 python3）。两者读同一份 `manifest.json` / `external.json`，目标目录相同：`~/.agents/skills`、`~/.cursor/skills`、`~/.devin/skills`、`~/.claude/skills`、`~/.codex/skills`，共用资源在 `~/tools/shared`。仓库保存内容，平台目录只放链接。现有真实目录会先备份；卸载只删除指向本仓库或已登记外部源的联接，保留真实内容。
 
-## 推荐：核心集
+## 默认：核心集
 
-从仓库根目录在 Windows PowerShell 中执行，先演练：
+不带参数就安装核心集（等同 `-Preset core` / `--preset core`）。从仓库根目录执行，先演练：
 
 ```powershell
-.\install.ps1 -Preset core -DryRun
-.\install.ps1 -Preset core
+.\install.ps1 -DryRun
+.\install.ps1
 ```
 
-`core` 当前包含 15 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`minimal-change`、`code-review`、`finishing-a-development-branch`、`windows-powershell-safe`、`env-doctor`、`toolkit-map`、`reverse-skill`、`reverse-skills`、`skill-scanner`、`skill-discovery`。
+```bash
+./install.sh --dry-run
+./install.sh
+./install.sh --list        # 查看 presets 与全部启用技能
+```
 
-`-Preset` 与 `-Only` 互斥；`presets` 只是推荐组合，实际落到哪些平台仍由各技能的 `defaultTargets` 决定。核心集适合作为新机器的默认安装，不再全量挂载几十个领域技能。
+`core` 当前包含 16 项：`requirement-understanding`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`execute-plan`、`minimal-change`、`code-review`、`finishing-a-development-branch`、`gh-fix-ci`、`windows-powershell-safe`、`env-doctor`、`waiting-and-async`、`toolkit-map`、`reverse-skill`、`reverse-skills`、`skill-discovery`。
+
+全量安装要显式指定：`.\install.ps1 -Preset all` / `./install.sh --preset all`。`-Preset` 与 `-Only` 互斥；`presets` 只是推荐组合，实际落到哪些平台仍由各技能的 `defaultTargets` 决定。核心集适合作为新机器的默认安装，不再全量挂载几十个领域技能。
 
 ## 按需安装与检索
 
@@ -35,24 +41,36 @@
 .\install.ps1 -Only docx,xlsx,pptx
 ```
 
+```bash
+./install.sh --only pdf-toolkit --dry-run
+./install.sh --only docx,xlsx,pptx
+```
+
+引入外部技能前先按需读 [skill-scanner](../../skills/skill-scanner/SKILL.md) 做只读风险扫描；它不在核心集里，由 `skill-discovery` 检索到。
+
 `skill-discovery` 先解析自身联接找到仓库（按核心集安装后无需配置），再依次试环境变量 `AGENTSKILLS_ROOT` 和 `Desktop`、`Projects`、用户目录下的 `agentskills` / `agent-skills`。直接从仓库读取而未安装时，如果都不匹配，设置环境变量，或直接告诉 agent 实际路径。
 
 ## 安装器行为
 
-`manifest.json` 是安装目标的权威来源。`agents` 通用组展开到 agents/cursor/devin/claude；Codex 专属项默认只到 codex。显式 `-Target` 覆盖默认目标。`-Only` 同时限制库内和外部技能；全量安装、`-Preset core`，或 `-Only` 包含 `xlsx`、`docx`、`pptx`、`token-efficient-workflow` 任一，时才会联接 `shared/`；只安装其他技能时不联接。未知名称在改动之前报错。
+`manifest.json` 是安装目标的权威来源。`agents` 通用组展开到 agents/cursor/devin/claude；Codex 专属项默认只到 codex。显式 `-Target` / `--target` 覆盖默认目标。`-Only` 同时限制库内和外部技能；`-Preset all`，或安装范围包含 `xlsx`、`docx`、`pptx`、`token-efficient-workflow` 任一，时才会联接 `shared/`；只安装其他技能时不联接。未知名称在改动之前报错。
 
-卸载只删除本仓库建立的联接：
+卸载只删除指向本仓库或已登记外部源的链接，每个平台目录都会检查；不带 `-Only` / `-Preset` 时删除全部本仓库链接：
 
 ```powershell
 .\install.ps1 -Uninstall -DryRun
 .\install.ps1 -Only pdf-toolkit -Uninstall
 ```
 
+```bash
+./install.sh --uninstall --dry-run
+./install.sh --only pdf-toolkit --uninstall
+```
+
 ## 外部技能
 
 toolkit-map 独立维护，仅在 `external.json` 登记，不把副本并入此仓库。默认路径是 `%USERPROFILE%\Projects\toolkit-map`，请按实际源目录配置；源不存在时会报告并跳过，不会自动下载。reverse-skills 同理，默认 `%USERPROFILE%\tools\reverse-skills`。
 
-`path` 支持绝对路径、仓库相对路径、`%ENV%` 环境变量。例如：
+`path` 支持绝对路径、仓库相对路径、`%ENV%` 环境变量；`install.sh` 把 `%USERPROFILE%` 换成 `$HOME`，反斜杠换成 `/`。例如：
 
 ```json
 {"name":"toolkit-map","path":"%TOOLKIT_MAP_ROOT%","targets":["agents","cursor","devin","claude"]}

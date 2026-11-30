@@ -11,12 +11,13 @@
       "minimal-change",
       "code-review",
       "finishing-a-development-branch",
+      "gh-fix-ci",
       "windows-powershell-safe",
       "env-doctor",
+      "waiting-and-async",
       "toolkit-map",
       "reverse-skill",
       "reverse-skills",
-      "skill-scanner",
       "skill-discovery"
     ]
   },
