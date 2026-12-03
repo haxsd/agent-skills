@@ -11,7 +11,17 @@
     "Chinese trigger description in frontmatter; short Chinese slim-pack note after title.",
     "Document python and python3 invocation for check.py; Windows often ships python only.",
     "Add Windows stdout/stderr UTF-8 reconfigure in check.py (stdin already utf-8).",
-    "Align frontmatter license field with this repository; classify under writing-content in catalog.json."
+    "Align frontmatter license field with this repository; classify under writing-content in catalog.json.",
+    "2026-12-03 add references/zh.md (Chinese in-place editing rules adapted from MrGeDiao/shuorenhua, MIT); SKILL.md routes Chinese text there, English workflow unchanged."
   ],
-  "validation": "Python AST for check.py; check.py --help or stdin smoke on a short fixture; no detector/API claims."
+  "validation": "Python AST for check.py; check.py --help or stdin smoke on a short fixture; no detector/API claims.",
+  "alsoBorrowed": [
+    {
+      "repository": "https://github.com/MrGeDiao/shuorenhua",
+      "commit": "d09d9091d28b9b8ea77a1f399fb857061a368784",
+      "path": "skills/shuorenhua",
+      "license": "MIT",
+      "what": "references/zh.md：中文「说人话」编辑规则（范围、保真、只做哪些改动、写平实授权、缺来源处理、交付前核对）与改写例子，中文精简改写；许可全文见 LICENSES/MIT-MrGeDiao-shuorenhua.txt"
+    }
+  ]
 }

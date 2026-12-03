@@ -1,0 +1,17 @@
+{
+  "name": "agent-harness-design",
+  "repository": "https://github.com/DenisSergeevitch/agents-best-practices",
+  "commit": "da245f8cbfc4c358e8c3cde61dbb703bd40292bc",
+  "path": "SKILL.md",
+  "license": "MIT",
+  "author": "Denis Shiryaev",
+  "retrievedAt": "2026-12-03",
+  "modifications": [
+    "改名为 agent-harness-design，SKILL.md 中文精简改写：保留核心循环、问题界定、MVP 蓝图模式、排查模式、不可让步原则与反模式。",
+    "去掉上游「每次使用前联网检查上游并自我更新」一节，本仓按固定提交维护。",
+    "参考文件只收 11 篇核心篇目并保留英文原文；进阶篇（硬件、实时语音、常驻服务、递归自改进、推测执行、自适应团队、环境自适应工具、编码 Agent、架构总览、可读性反馈环、清单、覆盖审计、来源链接）未收录，指向未收录篇目的链接改为纯文本。",
+    "评估内容不重复收录：上游 references/evals.md 的核心部分并入 agent-evals/references/harness-evals.md，参考文件中指向 evals.md 的链接改指该文件。",
+    "system-prompts-instructions.md 中「应避免」清单里一条字面的覆盖指令示例改为描述性写法，避免被静态扫描误判为提示词注入。"
+  ],
+  "validation": "内容审阅、本仓 audit/check_docs 链接检查与 skill-scanner 只读扫描；未做模型行为对照评估。"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "java-spring-boot",
+  "repository": "https://github.com/github/awesome-copilot",
+  "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+  "path": "skills/java-springboot",
+  "license": "MIT",
+  "author": "GitHub",
+  "retrievedAt": "2026-12-03",
+  "modifications": [
+    "合并上游 java-springboot、spring-boot-testing、java-diagnostics 三项为一个入口，中文改写 SKILL.md；参考文件原样保留英文。",
+    "spring-boot-testing 只保留切片、MockMvc、Mock、Testcontainers、Failsafe、上下文缓存、Boot 4 迁移参考；去掉 AssertJ 速查、Instancio 与覆盖率目标等低价值内容。",
+    "java-diagnostics 保留三级风险分级与症状决策表；去掉推荐上游作者 BootUI 工具的可选段落。",
+    "新增 references/transactions.md 与 references/startup-wiring.md：依据 Kotlin/kotlin-backend-agent-skills 改写为 Java。"
+  ],
+  "alsoBorrowed": [
+    {
+      "repository": "https://github.com/github/awesome-copilot",
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "path": "skills/spring-boot-testing",
+      "license": "MIT",
+      "what": "测试切片决策表与 references 下 12 份测试参考（原样）"
+    },
+    {
+      "repository": "https://github.com/github/awesome-copilot",
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "path": "skills/java-diagnostics",
+      "license": "MIT",
+      "what": "风险分级、症状决策表与 references 下 8 份 JDK 诊断参考（原样）"
+    },
+    {
+      "repository": "https://github.com/Kotlin/kotlin-backend-agent-skills",
+      "commit": "fd0ed521d22efd28221d532c9abab97af0b9bf0e",
+      "path": ".agents/skills/transaction-consistency-designer; .agents/skills/spring-context-di-reasoning",
+      "license": "MIT",
+      "what": "references/transactions.md 与 references/startup-wiring.md：中文改写为 Java，许可全文见 LICENSES/MIT-Kotlin-kotlin-backend-agent-skills.txt"
+    }
+  ],
+  "validation": "内容审阅、本仓 audit/check_docs/单元测试与 skill-scanner 只读扫描；上游参考的示例由上游在 Spring Boot 4.1.1 与 3.5.16 上编译运行，本仓未重跑；新写的 transactions.md 示例已在 Spring Framework 6.2.12 与 7.0.0 上用桩类型编译通过（未运行），startup-wiring.md 无代码，按 Spring 文档人工核对。"
+}

@@ -1,0 +1,5 @@
+excalidraw-diagrams 的「先想清楚画什么」一节借鉴 cathrynlavery/diagram-design：
+https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design
+
+取用内容：删减原则、密度与复杂度上限、强调色焦点规则、「段落或表格是否更好」检验、先定语义再选图型的方法（中文改写并改为 Excalidraw 适用的图型表）。未收录其模板、样式、脚本和图库。
+MIT License；完整文本见 LICENSES/MIT-cathrynlavery-diagram-design.txt。

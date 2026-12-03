@@ -1,6 +1,6 @@
 ---
 name: excalidraw-diagrams
-description: "用本地 @excalidraw/cli 把 .excalidraw JSON 渲染成 PNG（无需账号），适合架构图、流程图、示意图。Triggers: Excalidraw、架构图、流程图、示意图、框图、diagram、render excalidraw、excalidraw to png。"
+description: "用本地 @excalidraw/cli 把 .excalidraw JSON 渲染成 PNG（无需账号），适合架构图、流程图、示意图；画前先判断要不要画、选对图型并删到最简。Triggers: Excalidraw、架构图、流程图、示意图、框图、diagram、render excalidraw、excalidraw to png。"
 license: Complete terms in LICENSE.txt
 ---
 
@@ -91,13 +91,41 @@ excalidraw render references/minimal-scene.json --out /tmp/minimal.png
 编写复杂图时，先列节点与连线，再填 JSON；不确定字段时对照该最小示例扩写，
 不要臆造 CLI 不认识的顶层字段。
 
+## 先想清楚画什么（画之前）
+
+规则借鉴 cathrynlavery/diagram-design（MIT，见 `NOTICE.txt`），只取取舍原则，不含其模板与样式。
+
+1. **先问要不要画**：一段写清楚的话、要点列表或三列表格能说清，就不画。只是罗列事物用表格；只有属性变化的前后对比用表格，拓扑变了才画前后两张图；只有一个框的「图」直接写成一句话。
+2. **先定读者要看懂什么，再定图型**：
+
+   | 读者要看懂… | 用 |
+   | --- | --- |
+   | 一个时刻的组件和连接 | 架构图 |
+   | 带分支的判断逻辑 | 流程图 |
+   | 参与方之间按时间先后的消息 | 时序图 |
+   | 状态、迁移和条件；一个对象经历的阶段、等待、重试、取消和终态 | 状态机 |
+   | 实体、字段和关系 | ER / 数据模型 |
+   | 跨角色的流程和交接 | 泳道图 |
+   | 数据经过各环节、谁在每步做什么；多路汇入有限处理能力的瓶颈 | 数据流图 |
+   | 上下级 / 包含关系 | 树 / 嵌套框 |
+   | 分层抽象；按执行位置归组的控制项 | 分层图 |
+   | 谁依赖谁，含树表达不了的汇入和环 | 依赖图 |
+   | 时间上的事件或阶段 | 时间线 |
+   | 哪些路径跨过信任边界、哪些被挡住 | 带边界的架构图 |
+
+   两种图型都像能用时，选读者最关心的那条主轴，不要把两种画法叠在一张图里。
+3. **删到删不动为止**：每个节点代表一个独立概念，总是一起出现的两个节点合成一个；布局已经看得出的关系不画线；颜色或形状已经表达的标签不写。图不是加满才完成，而是没有可删的才完成。
+4. **复杂度上限**：每张图最多 9 个节点、12 条箭头、2 处注释；超了就拆成「总览 + 细节」两张。目标密度大约 4/10：技术上完整，不用说明书也看得懂。
+5. **强调色只给 1–2 个焦点**：其余用中性色。想给 4 个节点上强调色，说明还没想清楚焦点是谁。不用阴影、发光、大圆角和所有节点一模一样的框。
+6. **画前一句话说明计划**：图型、要删掉或拆出去的内容。用户能回话就让他先改方向；不能就照做并在交付时写明假设。
+
 ## 协作流程（复杂图必走）
 
-1. 主代理先写清节点清单、连线关系、每个框的中文标签。
+1. 主代理按上一节定好图型并删减后，写清节点清单、连线关系、每个框的中文标签和 1–2 个焦点。
 2. 把这份规格交给 **ds（deepseek-flash）** 起草完整 `elements` JSON。不要用 v4-pro。
 3. 主代理逐项核对：坐标是否重叠、箭头起止是否落在框边上、
    **中文标签是否用了 `fontFamily: 5`**、`id` 是否唯一。
-4. 渲染后**目视检查 PNG**：文字有没有出框、箭头有没有指错、有没有元素被压住。
+4. 渲染后**目视检查 PNG**：文字有没有出框、箭头有没有指错、有没有元素被压住，再过一遍上一节的删减检查。
 5. 有问题就改 JSON 重渲染，不要靠改截图硬凑。
 
 ## 与其它 skill 的分工
@@ -119,9 +147,9 @@ excalidraw render references/minimal-scene.json --out /tmp/minimal.png
 
 ## 许可
 
-CLI 本体为 MIT（`@excalidraw/cli`）。本 skill 文本由本仓库维护，条款见 `LICENSE.txt`。
+CLI 本体为 MIT（`@excalidraw/cli`）。本 skill 文本由本仓库维护，条款见 `LICENSE.txt`；「先想清楚画什么」一节借鉴 diagram-design（MIT），署名与许可见 `NOTICE.txt` 与 `LICENSES/`。
 固定参考的上游 commit 见 `UPSTREAM.json`（不 vendoring CLI 源码）。
 
 <!-- provenance:start -->
-> 创作归属：本仓原创。来源、署名与许可见 [来源说明](../../ATTRIBUTION.md#excalidraw-diagrams)。
+> 创作归属：原创改进（基于上游）。来源、署名与许可见 [来源说明](../../ATTRIBUTION.md#excalidraw-diagrams)。
 <!-- provenance:end -->

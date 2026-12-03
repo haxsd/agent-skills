@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-11-10",
   "baselineCommit": "f4d28cf7c0ff98f38793060a8511f4c05b71512b",
-  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。 2026-11-30 新增 frontend-taste（改编自 google-gemini/demolab 的 gemini-frontend-design，Apache-2.0），不进核心集；ui-ux-pro-max、ui-styling、web-design-guidelines 补写分工。",
+  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。 2026-11-30 新增 frontend-taste（改编自 google-gemini/demolab 的 gemini-frontend-design，Apache-2.0），不进核心集；ui-ux-pro-max、ui-styling、web-design-guidelines 补写分工。 2026-12-03 新增 java-spring-boot（改编自 github/awesome-copilot 的 java-springboot、spring-boot-testing、java-diagnostics，并参考 Kotlin/kotlin-backend-agent-skills 用 Java 重写事务与启动装配两篇，MIT）与 agent-harness-design（改编自 DenisSergeevitch/agents-best-practices，MIT，评估部分并入 agent-evals），均不进核心集；work-humanizer 并入 MrGeDiao/shuorenhua 的中文说人话规则，excalidraw-diagrams 借鉴 cathrynlavery/diagram-design 的选图与删减规则，writing-plans 借鉴 google/elephant-goldfish-model 的复述检验与零决策检查。",
   "categories": [
     {
       "id": "requirements-planning",
@@ -147,13 +147,15 @@
         "已移除每个步骤预写完整实现、固定 2–5 分钟粒度和强制逐任务提交。",
         "代码示例只用于接口、算法、并发、迁移或现有模式不足的难点，其余写文件、行为、约束和验收。",
         "计划落盘遵守 AGENTS、项目惯例和忽略规则；没有允许路径时留在对话或已忽略临时目录。",
-        "用户已选择执行方式时不再重复询问；任务拆分和验证只使用仓库可核实事实。"
+        "用户已选择执行方式时不再重复询问；任务拆分和验证只使用仓库可核实事实。",
+        "交付前加新读者复述检验和零决策检查（借鉴 elephant-goldfish-model），审查模板同步。"
       ],
       "mergeWith": [],
       "scenarios": [
         "多模块任务的计划能发现接口不一致，并为每个交付物列出可观察验证。",
         "小配置修改不生成完整实施计划或样板测试。",
-        "本仓执行计划不会创建公开树禁止的 docs/plans 目录。"
+        "本仓执行计划不会创建公开树禁止的 docs/plans 目录。",
+        "交给子代理执行前，子代理复述不出计划要改什么，记为阻断并先改计划。"
       ],
       "evidence": [
         {
@@ -163,6 +165,10 @@
         {
           "file": "SKILL.md",
           "text": "代码片段只用于消除真正的实现歧义"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "## 交付前：新读者复述与零决策检查"
         }
       ]
     },
@@ -1625,8 +1631,8 @@
       "readiness": "conditional",
       "action": "retain",
       "priority": "P2",
-      "summary": "面向工作场景的去 AI 腔改写，只调语气句式，事实与承诺强度原样保留。",
-      "uniqueValue": "rewrite + interview 双模式处理 AI 腔与信息缺口；与 podcast-to-article 的播客转长文互不重叠。",
+      "summary": "面向工作场景的去 AI 腔改写（中英文），只调语气句式，事实与承诺强度原样保留。",
+      "uniqueValue": "rewrite + interview 双模式处理 AI 腔与信息缺口；与 podcast-to-article 的播客转长文互不重叠。 中文按 references/zh.md 做原地最小改动（并入 shuorenhua 的说人话规则）。",
       "issues": [
         "机械自检（check.py / tells.md）只能抓字面痕迹，不能证明改写后事实仍正确。",
         "slim 未收录上游 evidence/；探测器相关结论以 UPSTREAM 出处为准，本仓不做不可检测承诺。"
@@ -1636,7 +1642,8 @@
       ],
       "mergeWith": [],
       "scenarios": [
-        "用户丢来一段充满赋能/闭环话术的周报或发布说明，要求去 AI 腔且数字与承诺措辞不变，并跑 check.py。"
+        "用户丢来一段充满赋能/闭环话术的周报或发布说明，要求去 AI 腔且数字与承诺措辞不变，并跑 check.py。",
+        "中文周报满是「赋能、闭环、抓手」：按 zh.md 原地删套话，数字、术语和承诺不变，不整段重写。"
       ],
       "evidence": [
         {
@@ -1650,6 +1657,10 @@
         {
           "file": "check.py",
           "text": "Mechanical sweep for the humanize skill"
+        },
+        {
+          "file": "references/zh.md",
+          "text": "shuorenhua"
         }
       ]
     },
@@ -1661,7 +1672,7 @@
       "readiness": "conditional",
       "action": "retain",
       "priority": "P2",
-      "summary": "用官方 @excalidraw/cli 本地把 .excalidraw JSON 渲成 PNG；教最小元素与中文 fontFamily 5。",
+      "summary": "用官方 @excalidraw/cli 本地把 .excalidraw JSON 渲成 PNG；教最小元素与中文 fontFamily 5。 画前先判断要不要画、按读者要看懂的内容选图型、删到最简（最多 9 个节点，强调色 1–2 处）。",
       "uniqueValue": "可版本管理的结构化示意图路径；默认关闭 workspace API，与海报/艺术类 skill 分工明确。",
       "issues": [
         "需要 Node.js 22+ 与本机浏览器；CLI 不下载浏览器。",
@@ -1672,7 +1683,8 @@
       ],
       "mergeWith": [],
       "scenarios": [
-        "画一张两服务加箭头的架构图，中文标签用 fontFamily 5，渲成 PNG。"
+        "画一张两服务加箭头的架构图，中文标签用 fontFamily 5，渲成 PNG。",
+        "用户要画一张 15 个节点的系统图：先拆成总览加细节两张，或改用表格。"
       ],
       "evidence": [
         {
@@ -1686,6 +1698,10 @@
         {
           "file": "references/minimal-scene.json",
           "text": "\"fontFamily\": 5"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "## 先想清楚画什么（画之前）"
         }
       ]
     },
@@ -2165,7 +2181,8 @@
         "需要被测系统可脚本化调用；付费模型评估要用户设定预算。"
       ],
       "improvements": [
-        "接入一个真实项目的评估目录，验证失败类型模板是否够用。"
+        "接入一个真实项目的评估目录，验证失败类型模板是否够用。",
+        "新增 references/harness-evals.md：Agent 运行框架的用例重放结构、轨迹评分、脚手架消融和上线门槛（改编自 agents-best-practices）。"
       ],
       "mergeWith": [],
       "scenarios": [
@@ -2185,6 +2202,10 @@
         {
           "file": "scripts/eval_report.py",
           "text": "def cmd_compare"
+        },
+        {
+          "file": "references/harness-evals.md",
+          "text": "## 轨迹评分"
         }
       ]
     },
@@ -2621,6 +2642,82 @@
         {
           "file": "UPSTREAM.json",
           "text": "6a5e364114af46a31afd64f833a41e3d83271da6"
+        }
+      ]
+    },
+    {
+      "name": "java-spring-boot",
+      "category": "data-backend",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "Spring Boot 3/4 的 Java 后端规则：分层与配置、REST、数据访问、事务一致性、启动装配排查、按切片选测试，以及按风险分级的 JVM 诊断。",
+      "uniqueValue": "库里原来没有 Java/Spring 专项；把三个上游技能和 Kotlin 后端技能里的事务、Bean 装配推理合成一个入口，诊断命令按只读、低风险、会停顿进程分级，生产上先问再跑。",
+      "issues": [
+        "参考文件为上游英文原文；事务参考的示例只做过编译检查（Spring Framework 6.2 与 7.0，未运行）；启动装配一篇无代码。",
+        "Boot 版本差异（3.x 与 4.x）要以目标项目的依赖为准。"
+      ],
+      "improvements": [
+        "找一个真实 Spring Boot 项目按场景验收：切片测试选型、事务事件、启动失败排查各跑一次。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "控制器改动只用 @WebMvcTest 切片，不起整个上下文。",
+        "下单后发消息：用 AFTER_COMMIT 事件或 outbox，避免事务回滚后消息已发出。",
+        "线上 CPU 高：先线程转储和 JFR 这类低风险操作，heap dump 等会停顿进程的操作先征得同意。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "name: java-spring-boot"
+        },
+        {
+          "file": "UPSTREAM.json",
+          "text": "248b8a4c2574212218cf6b219c9d8c6eca1eefca"
+        },
+        {
+          "file": "references/transactions.md",
+          "text": "AFTER_COMMIT"
+        }
+      ]
+    },
+    {
+      "name": "agent-harness-design",
+      "category": "implementation-orchestration",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "设计、审查和排查 Agent 运行框架：工具调用循环、权限与审批、上下文压缩、提示词缓存、规划与工作流编排；做 Agent 时先出 MVP 蓝图。",
+      "uniqueValue": "agent-evals 管评估、mcp-builder 管写 MCP 服务器、prompt-optimizer 管单段 prompt；本技能管 Agent 本身的运行框架设计，厂商中立，带 MVP 蓝图模板和排查流程。",
+      "issues": [
+        "参考文件为上游英文原文，只收 11 篇核心篇目；进阶形态（语音、常驻、硬件、多 Agent 团队等）需要时看上游。",
+        "未做模型行为对照评估。"
+      ],
+      "improvements": [
+        "用一个真实的小 Agent 项目按蓝图走一遍，看权限矩阵和压缩规则是否够用。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "用户要做一个客服 Agent：给出单循环 MVP 蓝图，退款类动作默认需审批。",
+        "Agent 压缩上下文后忘了已批准的操作：按排查流程定位最早出错的边界，并补回归用例。",
+        "工具描述里混进了指令：当作数据处理，不执行。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "name: agent-harness-design"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "每个工具调用都必须收到工具结果"
+        },
+        {
+          "file": "UPSTREAM.json",
+          "text": "da245f8cbfc4c358e8c3cde61dbb703bd40292bc"
         }
       ]
     }

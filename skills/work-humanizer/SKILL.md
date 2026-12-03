@@ -1,12 +1,14 @@
 ---
 name: work-humanizer
-description: "工作写作去 AI 腔：改邮件、发布说明、周报、文档、落地页等，只动语气与句式，不改事实与承诺强度。支持 rewrite（直接改）与 interview（先追问再写）。Use when: 去AI腔、润色工作文案、humanize work writing、rewrite email/release notes、interview mode。"
+description: "工作写作去 AI 腔：改邮件、发布说明、周报、文档、落地页、群消息等，只动语气与句式，不改事实与承诺强度。英文支持 rewrite（直接改）与 interview（先追问再写）；中文按「说人话」规则在原句上做最小编辑，删包装语和翻译腔，保留事实、术语与责任主体，也支持只标问题。Use when: 去AI腔、说人话、去套话、写平实点、润色工作文案、humanize work writing、rewrite email/release notes、interview mode。"
 license: Complete terms in LICENSE.txt
 ---
 
 # work-humanizer
 
-> 本仓库 slim 收录：仅 `SKILL.md`、`tells.md`、`check.py`（不含上游 `evidence/`）。机械自检：`python3 check.py <file>`（Windows 若只有 python 启动器则用 `python check.py <file>`）。
+> 本仓库 slim 收录：`SKILL.md`、`tells.md`、`check.py`（不含上游 `evidence/`）。机械自检：`python3 check.py <file>`（Windows 若只有 python 启动器则用 `python check.py <file>`）。
+>
+> **中文文本**（含中英混排、以中文为主的稿子）：读 [references/zh.md](references/zh.md)，按其中的「说人话」规则在原句上最小编辑，不走下文 Rewrite mode 第 3 步的整篇重写；Interview mode、事实审计和「Shorter option」照常适用。下文的英文词表、缩写、破折号与句长规则只用于英文。
 
 Make the text read like a specific person wrote it for a specific reader. Keep every fact. Invent nothing.
 

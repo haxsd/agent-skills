@@ -426,6 +426,20 @@
       "defaultTargets": [
         "agents"
       ]
+    },
+    {
+      "name": "java-spring-boot",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-harness-design",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
     }
   ]
 }

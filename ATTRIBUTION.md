@@ -41,10 +41,12 @@
 
 原创贡献者：agent-skills contributors。
 - 来源：[Jesse Vincent / obra](https://github.com/obra/superpowers/tree/main/skills/writing-plans)；许可：MIT（上游已核验；收录版本待核验）；收录版本：待核验。
+- 来源：[Google](https://github.com/google/elephant-goldfish-model/tree/41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf)；许可：Apache-2.0（上游已核验）；收录版本：41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf。
 
 本仓贡献：
 - 按可独立验收的交付物拆分计划，维护接口、依赖、规格覆盖和本地审查模板。
 - 重写为证据驱动流程，移除预写完整代码、固定 2–5 分钟步骤、强制逐步提交和固定 docs/plans 默认；落盘遵守项目规则，已有执行授权不重复询问。
+- 2026-12-03 新增交付前新读者复述检验与零决策检查，审查模板同步加入复述和零决策两项。
 
 ## executing-plans
 
@@ -507,21 +509,26 @@ toolkit-map · 外部 · **本仓原创**
 [work-humanizer](skills/work-humanizer/SKILL.md) · 启用 · **第三方引入**
 
 - 上游：[Pawel Huryn](https://github.com/phuryn/work-humanizer)；许可：MIT；固定版本：`0a9065791d021f3dda695f3887cb2ae4c0eacbcf`。详情：[skills/work-humanizer/UPSTREAM.json](skills/work-humanizer/UPSTREAM.json)。
+  - 另借鉴：[https://github.com/MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)；版本：`d09d9091d28b9b8ea77a1f399fb857061a368784`；范围：references/zh.md：中文「说人话」编辑规则（范围、保真、只做哪些改动、写平实授权、缺来源处理、交付前核对）与改写例子，中文精简改写；许可全文见 LICENSES/MIT-MrGeDiao-shuorenhua.txt。
+
+本仓贡献：
+- 2026-12-03 新增 references/zh.md：并入 MrGeDiao/shuorenhua（MIT）的中文说人话规则，按原地最小改动处理中文。
 
 原文主体来自 Pawel Huryn；本地 slim 打包、中文触发和 Windows 编码修正不宣称整项原创。
 
 ## excalidraw-diagrams
 
-[excalidraw-diagrams](skills/excalidraw-diagrams/SKILL.md) · 启用 · **本仓原创**
+[excalidraw-diagrams](skills/excalidraw-diagrams/SKILL.md) · 启用 · **原创改进（基于上游）**
 
 原创贡献者：agent-skills contributors。
-- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
 - 外部依赖（非技能文本来源）：[excalidraw/cli](https://github.com/excalidraw/cli)；许可：MIT；固定版本：`55fe7f494837078781a062c4d3faf29c159ebec5`。详情：[skills/excalidraw-diagrams/UPSTREAM.json](skills/excalidraw-diagrams/UPSTREAM.json)。
+- 来源：[Cathryn Lavery](https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design)；许可：MIT（上游已核验）；收录版本：8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6。
 
 本仓贡献：
 - 本仓编写本地渲染 wrapper 技能文本和最小示例，使用官方 CLI 而不复制 CLI 源码。
+- 2026-12-03 新增「先想清楚画什么」：借鉴 diagram-design 的删减原则、复杂度上限、强调色焦点和先定语义再选图型，改写为 Excalidraw 适用的图型表。
 
-UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的 MIT 许可不自动覆盖本仓原创文本。
+渲染 wrapper 部分为本仓原创；「先想清楚画什么」一节借鉴 diagram-design（MIT）。UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的 MIT 许可不自动覆盖本仓文本。
 
 ## windows-powershell-safe
 
@@ -688,10 +695,12 @@ UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的
 - 来源：[LangChain](https://github.com/langchain-ai/langchain-skills/tree/126c384d8552dcb476b226c244172186cc3f4328/config/skills/eval-engineering)；许可：MIT（仅思路参考，未复制原文）；收录版本：待核验。
 - 来源：[GitHub](https://github.com/github/awesome-copilot/tree/e2306b6922220f28d91ef5f7f2eaeb6de99913a0/skills/eval-driven-dev)；许可：MIT（仅思路参考，未复制原文）；收录版本：e2306b6922220f28d91ef5f7f2eaeb6de99913a0。
 - 来源：[Seth Hobson](https://github.com/wshobson/agents/tree/7e2fb559cf4b824b27f1fec49fe88f7511066d26/plugins/llm-finetuning/skills/eval-harness-first)；许可：MIT（仅思路参考，未复制原文）；收录版本：待核验。
+- 来源：[Denis Shiryaev](https://github.com/DenisSergeevitch/agents-best-practices/tree/da245f8cbfc4c358e8c3cde61dbb703bd40292bc/references/evals.md)；许可：MIT（上游已核验；harness-evals.md 为中文精简改编）；收录版本：da245f8cbfc4c358e8c3cde61dbb703bd40292bc。
 
 本仓贡献：
 - 本仓独立编写评估流程：错误分析先于指标、确定性评分优先、评审校准、多次试验与置信区间、基线对比与 CI 门禁。
 - 新增标准库脚本 eval_report.py（汇总、对比、评审校准）与离线单元测试。
+- 2026-12-03 新增 references/harness-evals.md：Agent 运行框架评估（用例重放、轨迹评分、脚手架消融、回归闭环、上线门槛）。
 
 ## python-uv-workflow
 
@@ -857,3 +866,27 @@ UPSTREAM.json 记录的是 CLI 依赖，不是本技能文本的上游；CLI 的
 - 生图改为可选（没有时用 SVG/CSS 或用户素材）；截图自检落到 webapp-testing 的 Playwright（桌面逐屏 + 390x844 手机，查横向溢出），并与 ui-ux-pro-max、ui-styling、design-system、web-design-guidelines、design、canvas-design 分工。
 
 基于 google-gemini/demolab gemini-frontend-design（Apache-2.0）的原创改进；上游自报的偏好胜率方法未公开，本仓不引用。
+
+## java-spring-boot
+
+[java-spring-boot](skills/java-spring-boot/SKILL.md) · 启用 · **原创改进（基于上游）**
+
+原创贡献者：agent-skills contributors。
+- 上游：[GitHub](https://github.com/github/awesome-copilot)；许可：MIT；固定版本：`248b8a4c2574212218cf6b219c9d8c6eca1eefca`。详情：[skills/java-spring-boot/UPSTREAM.json](skills/java-spring-boot/UPSTREAM.json)。
+  - 另借鉴：[https://github.com/github/awesome-copilot](https://github.com/github/awesome-copilot)；版本：`248b8a4c2574212218cf6b219c9d8c6eca1eefca`；范围：测试切片决策表与 references 下 12 份测试参考（原样）。
+  - 另借鉴：[https://github.com/github/awesome-copilot](https://github.com/github/awesome-copilot)；版本：`248b8a4c2574212218cf6b219c9d8c6eca1eefca`；范围：风险分级、症状决策表与 references 下 8 份 JDK 诊断参考（原样）。
+  - 另借鉴：[https://github.com/Kotlin/kotlin-backend-agent-skills](https://github.com/Kotlin/kotlin-backend-agent-skills)；版本：`fd0ed521d22efd28221d532c9abab97af0b9bf0e`；范围：references/transactions.md 与 references/startup-wiring.md：中文改写为 Java，许可全文见 LICENSES/MIT-Kotlin-kotlin-backend-agent-skills.txt。
+
+本仓贡献：
+- 中文主文件合并 java-springboot、spring-boot-testing、java-diagnostics 三个入口：按任务读参考、按切片选测试、诊断按风险分级。
+- 用 Java 重写 Kotlin/kotlin-backend-agent-skills 的事务一致性与 Spring 上下文装配推理两篇参考。
+
+## agent-harness-design
+
+[agent-harness-design](skills/agent-harness-design/SKILL.md) · 启用 · **原创改进（基于上游）**
+
+原创贡献者：agent-skills contributors。
+- 上游：[Denis Shiryaev](https://github.com/DenisSergeevitch/agents-best-practices)；许可：MIT；固定版本：`da245f8cbfc4c358e8c3cde61dbb703bd40292bc`。详情：[skills/agent-harness-design/UPSTREAM.json](skills/agent-harness-design/UPSTREAM.json)。
+
+本仓贡献：
+- SKILL.md 中文精简改写，去掉联网自我更新步骤；只收 11 篇核心参考，评估部分并入 agent-evals。

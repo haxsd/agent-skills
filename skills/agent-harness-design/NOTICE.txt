@@ -1,0 +1,6 @@
+agent-harness-design 改编自 DenisSergeevitch/agents-best-practices：
+https://github.com/DenisSergeevitch/agents-best-practices/tree/da245f8cbfc4c358e8c3cde61dbb703bd40292bc
+
+MIT License, Copyright (c) 2026 Denis Shiryaev；完整文本见 LICENSE.txt。
+
+修改（agent-skills contributors，2026）：SKILL.md 中文精简改写并改名；去掉联网自我更新步骤；references/ 只收 11 篇核心篇目（英文原文，仅把指向未收录篇目的链接改为纯文本或改指 agent-evals/references/harness-evals.md）。

@@ -66,7 +66,7 @@ python scripts/eval_report.py --json compare baseline.jsonl candidate.jsonl
 - 评审模型的校准结果（若使用）。
 - 结论只说数据支持的部分；样本不足就说样本不足。
 
-更多设计细节见 [references/checklist.md](references/checklist.md)。
+更多设计细节见 [references/checklist.md](references/checklist.md)。评的是 Agent 运行框架（工具、权限、压缩、重试、轨迹）时，再读 [references/harness-evals.md](references/harness-evals.md)：用例重放结构、轨迹评分、脚手架消融与上线门槛。
 
 <!-- provenance:start -->
 > 创作归属：原创改进（基于上游）。来源、署名与许可见 [来源说明](../../ATTRIBUTION.md#agent-evals)。

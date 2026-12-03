@@ -1,0 +1,8 @@
+work-humanizer：附加来源
+
+主体来自 phuryn/work-humanizer（MIT，见 LICENSE.txt）。
+
+references/zh.md 改编自 MrGeDiao/shuorenhua 的 skills/shuorenhua：
+https://github.com/MrGeDiao/shuorenhua/tree/d09d9091d28b9b8ea77a1f399fb857061a368784/skills/shuorenhua
+MIT License, Copyright (c) 2026 MrGeDiao；完整文本见 LICENSES/MIT-MrGeDiao-shuorenhua.txt。
+修改（agent-skills contributors，2026）：中文精简改写为 work-humanizer 的中文分支，保留编辑范围、保真规则、允许的改动、写平实授权、缺来源处理与交付前核对；例子取自上游 references/examples.md 与评测预期。
