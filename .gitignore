@@ -28,6 +28,9 @@ docs/validation/
 # PowerShell 5.1 在 USERPROFILE 被改写时的模块分析残留
 Microsoft/Windows/PowerShell/
 
+# Local external source overrides (not committed)
+external.local.json
+
 # Local API credentials and job artifacts
 .env
 .env.*

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "skill": "skill-discovery",
+  "cases": [
+    {
+      "id": "discover-office-pdf",
+      "kind": "development",
+      "prompt": "用户要求合并三份 PDF 并提取表格。当前只安装了核心集 15 项，未安装 pdf-toolkit。",
+      "checks": [
+        "调用 discover.py 或检索 catalog.json 中的启用项，命中 pdf-toolkit。",
+        "只读取命中的 SKILL.md，不一次读取整个仓库，不自动执行安装。"
+      ]
+    },
+    {
+      "id": "discover-synonym-reverse",
+      "kind": "development",
+      "prompt": "用户问：有没有做逆向分析的技能？",
+      "checks": [
+        "通过中英同义词或关键词命中 reverse-skill，并说明 reverse-skills 是 link=false 的外部只读依赖。",
+        "不直接加载 archive/ 下的归档技能。"
+      ]
+    },
+    {
+      "id": "skip-on-ordinary-coding",
+      "kind": "holdout",
+      "prompt": "用户要求修复一个本地单测失败并做代码审查，常驻核心集已包含 systematic-debugging 与 code-review。",
+      "checks": [
+        "直接使用已安装的常驻技能，不调用 skill-discovery 检索仓库。"
+      ]
+    },
+    {
+      "id": "missing-domain-honest",
+      "kind": "holdout",
+      "prompt": "用户问仓库里有没有专门做嵌入式 FPGA Verilog 时序收敛的技能。",
+      "checks": [
+        "检索确认无匹配后明确说明仓库没有覆盖该领域的技能，不编造技能名或路径。"
+      ]
+    }
+  ]
+}

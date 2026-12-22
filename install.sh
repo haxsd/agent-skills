@@ -11,17 +11,20 @@
 #   ./install.sh --preset all                    安装全部启用技能与外部技能
 #   ./install.sh --only pdf-toolkit,xlsx         只装指定技能（与 --preset 互斥）
 #   ./install.sh --target claude                 只处理一个平台目录
+#   ./install.sh --target-dir /path/to/skills    挂载或卸载到自定义目录（与显式 --target 互斥）
 #   ./install.sh --uninstall [--only ...]        删除本仓库建立的链接（不带 --only/--preset 时删全部）
 #   ./install.sh --list                          列出 presets 与启用技能
 set -euo pipefail
 
-usage() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; }
 
-TARGET=all; ONLY=""; PRESET=""; DRY=0; UNINSTALL=0; LIST=0
+TARGET=all; TARGET_DIR=""; ONLY=""; PRESET=""; DRY=0; UNINSTALL=0; LIST=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --target) TARGET="${2:?--target 需要参数}"; shift 2 ;;
     --target=*) TARGET="${1#*=}"; shift ;;
+    --target-dir) TARGET_DIR="${2:?--target-dir 需要参数}"; shift 2 ;;
+    --target-dir=*) TARGET_DIR="${1#*=}"; shift ;;
     --only) ONLY="${2:?--only 需要参数}"; shift 2 ;;
     --only=*) ONLY="${1#*=}"; shift ;;
     --preset) PRESET="${2:?--preset 需要参数}"; shift 2 ;;
@@ -35,6 +38,7 @@ while [ $# -gt 0 ]; do
 done
 
 case "$TARGET" in agents|cursor|devin|claude|codex|all) ;; *) echo "未知 --target：$TARGET" >&2; exit 2 ;; esac
+if [ -n "$TARGET_DIR" ] && [ "$TARGET" != all ]; then echo "--target-dir 与显式 --target 不能同时使用" >&2; exit 2; fi
 command -v python3 >/dev/null 2>&1 || { echo "需要 python3 读取 manifest.json" >&2; exit 2; }
 
 REPO="$(cd "$(dirname "$0")" && pwd -P)"
@@ -44,12 +48,17 @@ SKILLS_ROOT="$REPO/skills"
 
 target_dir() {
   case "$1" in
+    custom) echo "$TARGET_DIR" ;;
     agents) echo "$HOME/.agents/skills" ;; cursor) echo "$HOME/.cursor/skills" ;;
     devin) echo "$HOME/.devin/skills" ;; claude) echo "$HOME/.claude/skills" ;;
     codex) echo "$HOME/.codex/skills" ;;
   esac
 }
 ALL_TARGETS="agents cursor devin claude codex"
+if [ -n "$TARGET_DIR" ]; then
+  ALL_TARGETS="custom"
+  TARGET="custom"
+fi
 
 # 读 JSON：输出「库内技能<TAB>目标列表」「ext<TAB>名字<TAB>源路径<TAB>目标列表」。
 # external.json 的 path 按 Windows 写法登记：%USERPROFILE% 映射到 ${HOME}，其余 %VAR% 取环境变量，反斜杠转成 /。
@@ -64,7 +73,12 @@ manifest = load("manifest.json", {})
 presets = manifest.get("presets", {})
 entries = {e["name"]: e for e in manifest.get("skills", [])}
 names = sorted(d for d in os.listdir(os.path.join(repo, "skills")) if os.path.isdir(os.path.join(repo, "skills", d)))
-externals = [e for e in load("external.json", []) if e.get("name") and e.get("path")]
+ext_map = {}
+for fname in ("external.json", "external.local.json"):
+    for e in load(fname, []):
+        if e.get("name") and e.get("path"):
+            ext_map[e["name"]] = e
+externals = list(ext_map.values())
 # link=false：只读依赖，由 usedBy 里的入口技能按固定路径读取，不挂进技能目录。
 deps = [e for e in externals if e.get("link") is False]
 externals = [e for e in externals if e.get("link") is not False]

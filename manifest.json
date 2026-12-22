@@ -18,6 +18,52 @@
       "toolkit-map",
       "reverse-skill",
       "skill-discovery"
+    ],
+    "core-posix": [
+      "requirement-understanding",
+      "systematic-debugging",
+      "test-driven-development",
+      "writing-plans",
+      "execute-plan",
+      "minimal-change",
+      "code-review",
+      "finishing-a-development-branch",
+      "gh-fix-ci",
+      "env-doctor",
+      "waiting-and-async",
+      "toolkit-map",
+      "reverse-skill",
+      "skill-discovery"
+    ],
+    "office": [
+      "pdf-toolkit",
+      "docx",
+      "xlsx",
+      "pptx",
+      "documentation-and-adrs"
+    ],
+    "frontend": [
+      "frontend-taste",
+      "ui-ux-pro-max",
+      "ui-styling",
+      "design-system",
+      "web-design-guidelines",
+      "webapp-testing"
+    ],
+    "backend": [
+      "api-and-interface-design",
+      "supabase-postgres-best-practices",
+      "java-spring-boot",
+      "python-uv-workflow",
+      "performance-optimization",
+      "ci-cd-and-automation"
+    ],
+    "security": [
+      "reverse-skill",
+      "security-audit",
+      "threat-model",
+      "variant-analysis",
+      "skill-scanner"
     ]
   },
   "skills": [

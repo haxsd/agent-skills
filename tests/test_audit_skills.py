@@ -230,6 +230,19 @@ class AuditTests(unittest.TestCase):
             codes = {f["code"] for f in audit.inspect(root, catalog)["findings"]}
             self.assertIn("provenance-source-metadata", codes)
 
+    def test_heavy_entrypoint_emits_warning_not_error(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            catalog = self.fixture(root)
+            path = root / "skills" / "example" / "SKILL.md"
+            header = "---\nname: example\ndescription: Use for fixture checks.\n---\n\nUnique evidence.\n"
+            path.write_text(header + ("a" * 21000) + "\n", encoding="utf-8", newline="\n")
+            findings = audit.inspect(root, catalog)["findings"]
+            heavy = [item for item in findings if item["code"] == "heavy-entrypoint"]
+            self.assertEqual(1, len(heavy))
+            self.assertEqual("warning", heavy[0]["level"])
+            self.assertFalse(any(item["level"] == "error" for item in findings))
+
 
 if __name__ == "__main__":
     unittest.main()

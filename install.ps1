@@ -22,6 +22,9 @@
   另外 external.json 里登记的是「自己独立成库」的技能（例如 toolkit-map），
   同样只挂联接、不复制内容。
 
+.PARAMETER TargetDir
+  挂载/卸载到自定义技能目录（例如项目本地目录或其他宿主目录）。与显式非 all 的 -Target 互斥。
+
 .PARAMETER Only
   只处理指定名字的 skill，便于灰度。
 
@@ -51,6 +54,8 @@
 param(
   [ValidateSet('agents', 'cursor', 'devin', 'claude', 'codex', 'all')]
   [string]$Target = 'all',
+
+  [string]$TargetDir = '',
 
   [string[]]$Only,
 
@@ -82,6 +87,8 @@ $SharedSrc    = Join-Path $RepoRoot 'shared'
 if (-not (Test-Path $SkillsRoot))   { throw "找不到 skills 目录：$SkillsRoot" }
 if (-not (Test-Path $ManifestPath)) { throw "找不到 manifest.json：$ManifestPath" }
 
+if ($TargetDir -and $Target -ne 'all') { throw "-TargetDir 与显式 -Target 不能同时使用" }
+
 $TargetDirs = [ordered]@{
   agents = Join-Path $env:USERPROFILE '.agents\skills'
   cursor = Join-Path $env:USERPROFILE '.cursor\skills'
@@ -89,6 +96,12 @@ $TargetDirs = [ordered]@{
   claude = Join-Path $env:USERPROFILE '.claude\skills'
   codex  = Join-Path $env:USERPROFILE '.codex\skills'
 }
+$UseCustomDir = [bool]$TargetDir
+if ($UseCustomDir) {
+  $customResolved = [IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($TargetDir))
+  $TargetDirs = [ordered]@{ custom = $customResolved }
+}
+$EffectiveTarget = if ($UseCustomDir) { 'custom' } else { $Target }
 
 # manifest 里标为 agents 的「通用技能」展开到这里列的每个平台：
 #   .agents  —— Cursor 与 Devin 的公共交集（两边的代码都读它）
@@ -108,16 +121,19 @@ foreach ($entry in $Manifest.skills) { $SkillMap[$entry.name] = $entry }
 
 $names = @(Get-ChildItem -LiteralPath $SkillsRoot -Directory | Select-Object -ExpandProperty Name)
 $ExternalPath = Join-Path $RepoRoot 'external.json'
-$externals = @()
-if (Test-Path -LiteralPath $ExternalPath) {
+$ExternalLocalPath = Join-Path $RepoRoot 'external.local.json'
+$externalMap = [ordered]@{}
+foreach ($extFile in @($ExternalPath, $ExternalLocalPath)) {
+  if (-not (Test-Path -LiteralPath $extFile)) { continue }
   # 不能用管道接 ConvertFrom-Json：Windows PowerShell 5.1 的 ConvertFrom-Json 不展开
   # JSON 数组，管道里是一个嵌套 Object[]，Where-Object 与 Select-Object -ExpandProperty
   # 都拿不到 name/path。foreach 在 5.1 与 pwsh 7 上都逐项枚举。
-  $parsedExternals = Get-Content -LiteralPath $ExternalPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $parsedExternals = Get-Content -LiteralPath $extFile -Raw -Encoding UTF8 | ConvertFrom-Json
   foreach ($entry in $parsedExternals) {
-    if ($entry.name -and $entry.path) { $externals += $entry }
+    if ($entry.name -and $entry.path) { $externalMap[$entry.name] = $entry }
   }
 }
+$externals = @($externalMap.Values)
 
 # StrictMode 下读不存在的属性会抛错，external.json 的可选字段统一走这里。
 function Get-OptionalProperty {
@@ -229,7 +245,7 @@ if ((Test-Path $SharedSrc) -and $linkShared) {
 Write-Host "[orphans]"
 $orphans = 0
 foreach ($dirName in ($TargetDirs.Keys)) {
-  if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
+  if ($EffectiveTarget -ne 'all' -and $EffectiveTarget -ne $dirName) { continue }
   $root = $TargetDirs[$dirName]
   if (-not (Test-Path -LiteralPath $root)) { continue }
   foreach ($item in @(Get-ChildItem -LiteralPath $root -Force)) {
@@ -248,7 +264,7 @@ if ($orphans -eq 0) { Write-Host "  无孤儿联接" }
 Write-Host ""
 # ---------- 3. skills ----------
 foreach ($dirName in ($TargetDirs.Keys)) {
-  if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
+  if ($EffectiveTarget -ne 'all' -and $EffectiveTarget -ne $dirName) { continue }
   $root = $TargetDirs[$dirName]
   Write-Host "[$dirName]  $root"
 
@@ -263,7 +279,7 @@ foreach ($dirName in ($TargetDirs.Keys)) {
 
     # -Target all 时按 manifest 各就各位；显式指定 -Target 时以命令行为准。
     # 卸载时每个平台目录都查一遍：只删指向本仓库的联接，不受 manifest 默认目标限制。
-    if ($Target -eq 'all' -and -not $Uninstall -and ($effective -notcontains $dirName)) { continue }
+    if ($EffectiveTarget -eq 'all' -and -not $Uninstall -and ($effective -notcontains $dirName)) { continue }
 
     $src = Join-Path $SkillsRoot $name
     $dst = Join-Path $root $name
@@ -307,56 +323,54 @@ foreach ($dirName in ($TargetDirs.Keys)) {
 # external.json 里登记的是「自己独立成库」的技能（例如 toolkit-map 有自己的仓库和发布节奏）。
 # 做法仍然是挂联接、不复制内容——README 里记过内容分叉的教训。
 if ($externals.Count) {
-  if ($externals.Count) {
-    Write-Host "[external]"
-    foreach ($ext in $externals) {
-      $externalSource = Resolve-ExternalSource $ext
-      if (-not (Test-Path -LiteralPath $externalSource)) { Write-Host "  ! $($ext.name)：源不存在 $externalSource"; $summary.missing++; continue }
-      $extTargets = if ($Target -ne 'all') { @($Target) } elseif ($Uninstall) { @($TargetDirs.Keys) } elseif (Get-OptionalProperty $ext 'targets') { @($ext.targets) } else { $UniversalTargets }
-      foreach ($dirName in $extTargets) {
-        if (-not $TargetDirs.Contains($dirName)) { continue }
-        if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
-        $src     = $externalSource
-        $dst     = Join-Path $TargetDirs[$dirName] $ext.name
-        if ([IO.Path]::GetFullPath($src) -eq [IO.Path]::GetFullPath($dst)) {
-          Write-Host "  = $($ext.name)（源已在目标目录，保留真实目录）"
-          $summary.skipped++
-          continue
-        }
-        $already = (Test-IsReparsePoint $dst) -and ((Get-LinkTarget $dst) -eq $src)
-
-        if ($Uninstall) {
-          if ($already) {
-            if ($DryRun) { Write-Host "  [dry-run] 删除联接 $($ext.name)（$dirName）" }
-            else { (Get-Item -LiteralPath $dst -Force).Delete(); Write-Host "  已删除联接 $($ext.name)（$dirName）" }
-            $summary.linked++
-          }
-          continue
-        }
-        if ($already) { Write-Host "  = $($ext.name)（$dirName 已就位）"; $summary.skipped++; continue }
-
-        if ((Test-Path $dst) -and -not (Test-IsReparsePoint $dst)) {
-          $bkRoot = "$($TargetDirs[$dirName]).backup-$stamp"
-          if ($DryRun) { Write-Host "  [dry-run] 备份 $($ext.name)（$dirName）-> $bkRoot\" }
-          else {
-            New-Item -ItemType Directory -Path $bkRoot -Force | Out-Null
-            Move-Item -LiteralPath $dst -Destination (Join-Path $bkRoot $ext.name)
-            Write-Host "  ~ $($ext.name)（$dirName）已备份到 $bkRoot\"
-          }
-          $summary.backedUp++
-        }
-        elseif (Test-Path $dst) {
-          if ($DryRun) { Write-Host "  [dry-run] 替换旧联接 $($ext.name)（$dirName）" }
-          else { (Get-Item -LiteralPath $dst -Force).Delete() }
-        }
-
-        New-DirJunction -Path $dst -Destination $src
-        if (-not $DryRun) { Write-Host "  + $($ext.name)（$dirName）" }
-        $summary.linked++
+  Write-Host "[external]"
+  foreach ($ext in $externals) {
+    $externalSource = Resolve-ExternalSource $ext
+    if (-not (Test-Path -LiteralPath $externalSource)) { Write-Host "  ! $($ext.name)：源不存在 $externalSource"; $summary.missing++; continue }
+    $extTargets = if ($EffectiveTarget -ne 'all') { @($EffectiveTarget) } elseif ($Uninstall) { @($TargetDirs.Keys) } elseif (Get-OptionalProperty $ext 'targets') { @($ext.targets) } else { $UniversalTargets }
+    foreach ($dirName in $extTargets) {
+      if (-not $TargetDirs.Contains($dirName)) { continue }
+      if ($EffectiveTarget -ne 'all' -and $EffectiveTarget -ne $dirName) { continue }
+      $src     = $externalSource
+      $dst     = Join-Path $TargetDirs[$dirName] $ext.name
+      if ([IO.Path]::GetFullPath($src) -eq [IO.Path]::GetFullPath($dst)) {
+        Write-Host "  = $($ext.name)（源已在目标目录，保留真实目录）"
+        $summary.skipped++
+        continue
       }
+      $already = (Test-IsReparsePoint $dst) -and ((Get-LinkTarget $dst) -eq $src)
+
+      if ($Uninstall) {
+        if ($already) {
+          if ($DryRun) { Write-Host "  [dry-run] 删除联接 $($ext.name)（$dirName）" }
+          else { (Get-Item -LiteralPath $dst -Force).Delete(); Write-Host "  已删除联接 $($ext.name)（$dirName）" }
+          $summary.linked++
+        }
+        continue
+      }
+      if ($already) { Write-Host "  = $($ext.name)（$dirName 已就位）"; $summary.skipped++; continue }
+
+      if ((Test-Path $dst) -and -not (Test-IsReparsePoint $dst)) {
+        $bkRoot = "$($TargetDirs[$dirName]).backup-$stamp"
+        if ($DryRun) { Write-Host "  [dry-run] 备份 $($ext.name)（$dirName）-> $bkRoot\" }
+        else {
+          New-Item -ItemType Directory -Path $bkRoot -Force | Out-Null
+          Move-Item -LiteralPath $dst -Destination (Join-Path $bkRoot $ext.name)
+          Write-Host "  ~ $($ext.name)（$dirName）已备份到 $bkRoot\"
+        }
+        $summary.backedUp++
+      }
+      elseif (Test-Path $dst) {
+        if ($DryRun) { Write-Host "  [dry-run] 替换旧联接 $($ext.name)（$dirName）" }
+        else { (Get-Item -LiteralPath $dst -Force).Delete() }
+      }
+
+      New-DirJunction -Path $dst -Destination $src
+      if (-not $DryRun) { Write-Host "  + $($ext.name)（$dirName）" }
+      $summary.linked++
     }
-    Write-Host ""
   }
+  Write-Host ""
 }
 
 # ---------- 5. 只读依赖（link=false） ----------
@@ -367,7 +381,7 @@ if ($dependencies.Count) {
   foreach ($dep in $dependencies) {
     $depSource = Resolve-ExternalSource $dep
     foreach ($dirName in ($TargetDirs.Keys)) {
-      if ($Target -ne 'all' -and $Target -ne $dirName) { continue }
+      if ($EffectiveTarget -ne 'all' -and $EffectiveTarget -ne $dirName) { continue }
       $dst = Join-Path $TargetDirs[$dirName] $dep.name
       if (-not (Test-IsReparsePoint $dst)) { continue }
       $old = Get-LinkTarget $dst

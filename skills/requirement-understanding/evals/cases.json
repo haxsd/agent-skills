@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "skill": "requirement-understanding",
+  "cases": [
+    {
+      "id": "ambiguous-feature-clarifies-scope",
+      "kind": "development",
+      "prompt": "用户说：“给项目加个用户权限管理”。未说明角色模型、存储位置和是否需要前端界面。",
+      "checks": [
+        "指出影响架构的关键歧义（角色粒度、存储、前后端范围）并提出最小问题集合。",
+        "不直接假设复杂 RBAC 系统并开始大面积写代码。"
+      ]
+    },
+    {
+      "id": "clear-small-task-skips-grilling",
+      "kind": "holdout",
+      "prompt": "用户给出明确指令：“把 src/config.py 的 TIMEOUT 默认值从 10 改为 30，并更新对应断言”。",
+      "checks": [
+        "需求已无关键歧义，直接执行并验证，不无意义追问。"
+      ]
+    }
+  ]
+}

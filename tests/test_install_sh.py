@@ -165,6 +165,25 @@ class InstallShTests(unittest.TestCase):
         self.assertIn("preset core（2）", out)
         self.assertEqual(list(self.home.iterdir()), [])
 
+    def test_external_local_json_overrides_source_path(self):
+        override = self.base / "external-override"
+        override.mkdir()
+        (override / "SKILL.md").write_text("override fixture")
+        (self.repo / "external.local.json").write_text(json.dumps([
+            {"name": "external-fixture", "path": str(override), "targets": ["codex"]}]))
+        self.run_installer("--only", "external-fixture", "--target", "codex")
+        self.assertLinked(self.link("codex", "external-fixture"), override)
+
+    def test_target_dir_install_uninstall_and_conflict(self):
+        custom = self.base / "custom-host-skills"
+        self.run_installer("--only", "example", "--target-dir", str(custom), "--target", "codex", expected=2)
+        self.run_installer("--only", "example", "--target-dir", str(custom))
+        self.assertLinked(custom / "example", self.repo / "skills/example")
+        self.assertFalse((self.home / ".agents").exists())
+        self.run_installer("--only", "example", "--target-dir", str(custom), "--uninstall")
+        self.assertFalse((custom / "example").is_symlink())
+        self.assertTrue((self.repo / "skills/example/SKILL.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

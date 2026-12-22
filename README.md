@@ -55,6 +55,8 @@ tests/     离线回归测试
 ## 文档
 
 - [分类目录](docs/catalog.md)
+- [设计类选型指南](docs/guides/design-routing.md)
+- [三仓生态与规则分层](docs/guides/ecosystem.md)
 - [安装指南](docs/guides/installation.md)
 - [维护指南](docs/guides/maintenance.md)
 - [文档导航](docs/README.md)

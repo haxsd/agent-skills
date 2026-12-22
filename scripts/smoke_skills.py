@@ -7,6 +7,7 @@ installation, or modification to existing user projects occurs here.
 
 import argparse
 import ast
+import datetime
 import json
 import os
 from pathlib import Path
@@ -85,6 +86,19 @@ def main():
     record("Slides offline search", lambda: local_query(
         "skills/design-system/scripts/search-slides.py", "investor pitch", "strategy"))
 
+    def discovery_query():
+        pdf_out = run([sys.executable, ROOT / "skills/skill-discovery/scripts/discover.py", "pdf", "--json"])
+        pdf_names = [item["name"] for item in json.loads(pdf_out).get("results", [])]
+        if "pdf-toolkit" not in pdf_names:
+            raise AssertionError(f"expected pdf-toolkit for 'pdf', got {pdf_names}")
+        re_out = run([sys.executable, ROOT / "skills/skill-discovery/scripts/discover.py", "逆向", "--json"])
+        re_names = [item["name"] for item in json.loads(re_out).get("results", [])]
+        if "reverse-skill" not in re_names:
+            raise AssertionError(f"expected reverse-skill for '逆向', got {re_names}")
+        return {"pdfTop": pdf_names[:3], "reverseTop": re_names[:3]}
+
+    record("Skill discovery CLI", discovery_query)
+
     with tempfile.TemporaryDirectory(prefix="agent-skills-smoke-") as raw:
         project = Path(raw)
         (project / "docs").mkdir()
@@ -146,7 +160,7 @@ def main():
 
         record("Tailwind config generation", tailwind_generation)
 
-    report = {"reviewedAt": "2026-09-30", "pythonVersion": sys.version.split()[0],
+    report = {"reviewedAt": datetime.date.today().isoformat(), "pythonVersion": sys.version.split()[0],
               "nodeVersion": run([args.node, "--version"]).strip(),
               "scope": "Offline smoke checks only; all generated project files are temporary. No external API or agent behavioral benchmark.",
               "results": results}

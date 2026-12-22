@@ -177,6 +177,30 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(target.is_junction())
         self.assertEqual((target / "SKILL.md").read_text(), "original")
 
+    def test_external_local_json_overrides_source_path(self):
+        override = self.base / "external-override"
+        override.mkdir()
+        (override / "SKILL.md").write_text("override fixture")
+        (self.repo / "external.local.json").write_text(json.dumps([
+            {"name": "external-fixture", "path": str(override), "targets": ["codex"]}]))
+        self.run_installer("-Only", "external-fixture", "-Target", "codex")
+        target = self.profile / ".codex/skills/external-fixture"
+        self.assertEqual(target.resolve(), override.resolve())
+
+    def test_target_dir_install_idempotent_uninstall_and_conflict(self):
+        custom = self.base / "custom-host-skills"
+        self.run_installer("-Only", "example", "-TargetDir", str(custom), "-Target", "codex", expected=1)
+        self.run_installer("-Only", "example", "-TargetDir", str(custom))
+        link = custom / "example"
+        self.assertEqual(link.resolve(), (self.repo / "skills/example").resolve())
+        self.assertFalse((self.profile / ".codex").exists())
+        self.assertFalse((self.profile / ".agents").exists())
+        self.run_installer("-Only", "example", "-TargetDir", str(custom))
+        self.assertEqual(list(self.base.glob("custom-host-skills.backup-*")), [])
+        self.run_installer("-Only", "example", "-TargetDir", str(custom), "-Uninstall")
+        self.assertFalse(link.exists() or link.is_junction())
+        self.assertTrue((self.repo / "skills/example/SKILL.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

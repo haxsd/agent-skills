@@ -54,9 +54,24 @@ done
 
 ## 检索
 
-只看启用项（`state` 为 `active`）。归档项在 `archive/` 下，只作维护参考，不加载；外部项（`external`）是独立仓库，路径见 `<ROOT>/external.json`；其中 `"link": false` 的是只读依赖（如 reverse-skills），不单独加载，改用 `usedBy` 里的入口技能（如 `reverse-skill`）。
+**首选：零依赖检索脚本**（自动解析目录联接/符号链接定位仓库，内置中英同义词映射，默认只搜 `active` 并排除本技能自身）：
 
-按关键词在 `name`、`summary`、`uniqueValue`、`scenarios` 里搜，输出名字和一句话摘要：
+```powershell
+python "<本技能目录>\scripts\discover.py" "pdf"
+python "<本技能目录>\scripts\discover.py" "逆向" --limit 3 --json
+python "<本技能目录>\scripts\discover.py" --list-categories
+python "<本技能目录>\scripts\discover.py" --category design --limit 10
+```
+
+```bash
+python3 "<本技能目录>/scripts/discover.py" "pdf"
+python3 "<本技能目录>/scripts/discover.py" "逆向" --limit 3 --json
+python3 "<本技能目录>/scripts/discover.py" --list-categories
+```
+
+加 `--include-external` 可同时查看 `external.json` 登记项（其中 `"link": false` 的是只读依赖，如 `reverse-skills`，不单独加载，改用 `usedBy` 里的入口技能如 `reverse-skill`）。归档项在 `archive/` 下，只作维护参考，不加载。
+
+**无 Python 时的手工回退**：只看启用项（`state` 为 `active`），按关键词在 `name`、`summary`、`uniqueValue`、`scenarios` 里搜：
 
 ```powershell
 $pattern = 'pdf|docx'

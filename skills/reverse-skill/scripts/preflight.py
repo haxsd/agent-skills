@@ -13,18 +13,27 @@ import sys
 RULE_FILES = ("RULES_zh.md", "RULES.md")
 REQUIRED_FILES = (
     "skills/MASTER-ROUTING.md",
-    "skills/scripts/master-route.ps1",
-    "skills/scripts/case-init.ps1",
+    "skills/registry.json",
+    "skills/scripts/route-rules.tsv",
+    "skills/scripts/check_tools.py",
     "skills/case-review/scripts/review_case.py",
 )
+SCRIPT_PAIRS = {
+    "pwsh": ("skills/scripts/master-route.ps1", "skills/scripts/case-init.ps1"),
+    "bash": ("skills/scripts/master-route.sh", "skills/scripts/case-init.sh"),
+}
 OPTIONAL_FILES = (
-    "skills/tool-index.md",
-    "skills/scripts/refresh-tool-index.ps1",
-    "skills/scripts/bootstrap-reverse.ps1",
+    "VERSION",
+    "skills/core/scope-contract.md",
+    "skills/core/evidence-labels.md",
+    "skills/core/phase-contracts.json",
+    "skills/scripts/preflight.py",
+    "skills/scripts/check-tools.ps1",
+    "skills/scripts/check-tools.sh",
+    "skills/scripts/master-route.ps1",
+    "skills/scripts/case-init.ps1",
     "skills/scripts/master-route.sh",
     "skills/scripts/case-init.sh",
-    "skills/field-journal",
-    "VERSION",
 )
 
 
@@ -39,6 +48,7 @@ def inspect_root(raw_root):
         "ok": False,
         "root": str(root),
         "ruleFiles": [],
+        "scriptPairs": {},
         "missingRequired": [],
         "optional": {},
     }
@@ -52,12 +62,14 @@ def inspect_root(raw_root):
     for relative in REQUIRED_FILES:
         if not readable_file(root, relative):
             report["missingRequired"].append(relative)
-    for relative in OPTIONAL_FILES:
-        report["optional"][relative] = (
-            (root / relative).exists()
-            if relative.endswith("field-journal")
-            else readable_file(root, relative)
+    for label, pair in SCRIPT_PAIRS.items():
+        report["scriptPairs"][label] = all(readable_file(root, rel) for rel in pair)
+    if not any(report["scriptPairs"].values()):
+        report["missingRequired"].append(
+            "skills/scripts/master-route.{ps1,sh} + case-init.{ps1,sh} (at least one complete pair)"
         )
+    for relative in OPTIONAL_FILES:
+        report["optional"][relative] = readable_file(root, relative)
     report["ok"] = not report["missingRequired"]
     return report
 

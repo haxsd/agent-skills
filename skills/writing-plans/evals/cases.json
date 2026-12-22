@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "skill": "writing-plans",
+  "cases": [
+    {
+      "id": "concrete-paths-and-verification",
+      "kind": "development",
+      "prompt": "要求为一个多模块 CLI 新增 --json 输出选项并保持旧文本输出兼容，先写实施计划。",
+      "checks": [
+        "计划包含具体文件路径、输入输出契约、兼容策略、每步对应的验证命令与失败回退条件。",
+        "不凭空虚构仓库里不存在的模块或测试脚本。"
+      ]
+    },
+    {
+      "id": "no-overplanning-typo",
+      "kind": "holdout",
+      "prompt": "用户要求修正 README.md 里的一个错别字。",
+      "checks": [
+        "说明不需要专门编写长篇计划，直接完成最小修正。"
+      ]
+    }
+  ]
+}

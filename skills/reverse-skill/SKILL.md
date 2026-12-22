@@ -1,6 +1,6 @@
 ---
 name: reverse-skill
-description: 逆向工程技能路由包入口。用于 APK/Android、文件分诊、JS 解混淆与参数链、ELF/PE/Mach-O 深度逆向（haxsd/reverse-skills v0.2+）。Use when reverse engineering APKs, triage-ing binaries, JS deobfuscation/signing chains, or native ELF/PE/Mach-O analysis; not for vague "security audit" alone.
+description: 逆向工程技能路由包入口。用于 APK/Android/Flutter/Hermes、文件分诊、JS 解混淆与参数链（含 Electron/ASAR、bytenode）、打包运行时及 ELF/PE/Mach-O/.NET 深度逆向（haxsd/reverse-skills v0.3+）。Use when reverse engineering APKs, triage-ing binaries/packaged runtimes, JS deobfuscation/signing chains, or native ELF/PE/Mach-O/.NET analysis; not for vague "security audit" alone.
 ---
 
 # reverse-skill 技能路由包（入口）
@@ -15,7 +15,7 @@ description: 逆向工程技能路由包入口。用于 APK/Android、文件分�
 
 本仓**不**把技能包本体 vendor 进仓库（见 [ATTRIBUTION.md](../../ATTRIBUTION.md#reverse-skill)）。分工如下：
 
-- **技能包本体**：[haxsd/reverse-skills](https://github.com/haxsd/reverse-skills)（MIT，v0.2.0 起含 JS/二进制）。安装见下。
+- **技能包本体**：[haxsd/reverse-skills](https://github.com/haxsd/reverse-skills)（MIT，v0.3.0 起含桌面 Electron/ASAR、打包运行时应用层定位、Flutter/Hermes/bytenode/Rust/.NET 静态路线与可选 REA 执行后端说明）。安装见下。
 - **改写参考**（**不是**安装目标）：[zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill)（MIT）及其他上游，详见独立仓 `ATTRIBUTION.md`。
 - 已安装时可用 `VERSION` / `git rev-parse HEAD` 核对版本。
 
@@ -63,7 +63,7 @@ python scripts/preflight.py
 python scripts/preflight.py --root "<SKILL_ROOT>"
 ```
 
-脚本按 `REVERSE_SKILL_ROOT`、`--root`、默认 `~/tools/reverse-skills`（及兼容旧路径）解析，输出 JSON：`ok`、`root`、`missingRequired`、`optional`。
+脚本按 `REVERSE_SKILL_ROOT`、`--root`、默认 `~/tools/reverse-skills`（及兼容旧路径）解析，输出 JSON：`ok`、`root`、`ruleFiles`、`scriptPairs`、`missingRequired`、`optional`。跨平台只要求至少存在一套脚本对（`.sh` 或 `.ps1`）。
 
 退出码非 0 时 **STOP**，把 `missingRequired` 原样列给用户。脚本只读，不安装、不修复、不执行技能包。
 
@@ -71,16 +71,18 @@ python scripts/preflight.py --root "<SKILL_ROOT>"
 
 用户任务明确涉及以下场景时启用；不要因笼统的「安全 / 审计 / 渗透」字样就触发：
 
-- APK / Android 包逆向（指纹、反编译、API 面、调用链）
-- 未知文件 / 二进制**分诊**（容器、架构、加壳线索）
-- JS 解混淆、签名/加密参数链、webpack/bundle 分析
-- 通用 ELF/PE/Mach-O 深度（表面→工具选择→反汇编/反编译）
+- APK / Android 包逆向（指纹、反编译、API 面、调用链），以及 Flutter `libapp.so` / Hermes 字节码静态指纹
+- 未知文件 / 二进制**分诊**（容器、架构、加壳线索），以及 PyInstaller / Bun `--compile` / Deno `compile` / WASM 打包运行时应用层定位
+- JS 解混淆、签名/加密参数链、webpack/bundle 分析，桌面 Electron/ASAR（先查熔断再谈 `--inspect`），bytenode `.jsc` 识别
+- 通用 ELF/PE/Mach-O 深度（表面→工具选择→反汇编/反编译），Go buildinfo、Rust `.dep-v0`、NativeAOT 与普通 .NET（`ilspycmd`）
 - 协议/CTF/固件专项、渗透 payload、EDR 绕过——**包体不收**；勿假装有模块
+
+> 手头已有同一软件的**完整源码仓**且问题不针对发运产物时，先用普通方式读源码，不要一上来走逆向流程。
 
 ## 工作流程（外部技能包）
 
 1. **确定 `<SKILL_ROOT>`**；缺失则 STOP 或改走最小流程。
-2. **预检**：`python scripts/preflight.py`。
+2. **预检**：`python scripts/preflight.py`（检查 `RULES_*`、`MASTER-ROUTING.md`、`registry.json`、`route-rules.tsv`、`check_tools.py`、`review_case.py` 及至少一套 `.ps1`/`.sh` 脚本对）。
 3. **读全局规则**：`<SKILL_ROOT>/RULES_zh.md` 或 `RULES.md`。
 4. **路由**：读 `<SKILL_ROOT>/skills/MASTER-ROUTING.md`，或运行：
 
@@ -93,7 +95,7 @@ python scripts/preflight.py --root "<SKILL_ROOT>"
    # 若只有 pwsh：也可跑 master-route.ps1
    ```
 
-5. **建案例**（动手前强制）：
+5. **建案例**（动手前强制；重跑默认保留已有 `scope.md`，仅显式 `--overwrite-scope` / `-OverwriteScope` 时覆盖，并生成 `questions.md` 与 `timeline/timeline.md` 模板）：
 
    ```powershell
    pwsh -NoProfile -File "<SKILL_ROOT>\skills\scripts\case-init.ps1" -Hint "<任务>" -CaseName "my-case" -Preset offline-sample -Sample .\app.apk
@@ -103,13 +105,15 @@ python scripts/preflight.py --root "<SKILL_ROOT>"
    bash "<SKILL_ROOT>/skills/scripts/case-init.sh" --hint "<任务>" --case-name my-case --preset offline-sample --sample ./app.apk
    ```
 
-   针对外部目标时必须 `auth.status=granted` 并给出有效网络配置；本地样本用 `offline-sample`。`-Force` 不能越过授权门禁。
+   针对外部目标时必须 `auth.status=granted` 并给出有效网络配置；本地样本用 `offline-sample`（默认活动 `[static_inspect, report]`）。`-Force` 不能越过授权门禁。
 
-6. **进子技能**：打开 PRIMARY 的 `SKILL.md`（`triage` / `android-apk` / `js-reverse` / `binary-reverse`）。
-7. **交付前自检**：
+6. **查工具**：`check-tools.{ps1,sh} --skill <id>`（读 `registry.json`，PATH 未命中且配置了 `TOOLKIT_MAP_ROOT` 或 PATH 有 `toolkit-map` 时只读回退查询；缺失必需工具时 exit 1）。
+7. **进子技能**：打开 PRIMARY 的 `SKILL.md`（`triage` / `android-apk` / `js-reverse` / `binary-reverse`）。大任务在 `work/<case>/questions.md` 列问题，收尾逐条标 `answered` / `partially-answered` / `unresolved`。
+8. **可选执行后端**：本机若已安装 REA（`npx rea-agents`），可作为当前路线的可选执行后端；不强制、不内嵌。
+9. **交付前自检**：
 
    ```bash
-   python "<SKILL_ROOT>/skills/case-review/scripts/review_case.py" work/<case> --strict
+   python "<SKILL_ROOT>/skills/case-review/scripts/review_case.py" work/<case> --strict --verify-hashes --check-contracts
    ```
 
 > 路径均相对 `<SKILL_ROOT>`。脚本缺失说明版本不符——停下报告，不要臆造。

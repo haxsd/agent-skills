@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 审查代码改动或处理审查反馈；检查需求符合性、真实缺陷、回归风险和验证证据。
+description: 审查代码改动、PR diff 或处理审查反馈；核对需求符合性、真实缺陷、回归风险与验证证据，按差异按需加载差异安全/凭据序列化/GitHub Actions/精简审查。Use when reviewing PRs/diffs or handling review comments; for full-repo security audit use security-audit, for scoping before edits use minimal-change.
 ---
 
 # 代码审查

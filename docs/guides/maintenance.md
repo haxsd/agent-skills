@@ -80,9 +80,10 @@ CI 在 Ubuntu 和 Windows 上运行这些离线检查、UI/UX 数据校验、快
 | 安装器与 preset 行为 | `tests/test_install.py`（Windows PowerShell 5.1 单独跑一次） | CI 失败 |
 | `.sh` 语法、可执行位，CRLF 敏感文件保持 LF | `.gitattributes` + CI 的 Linux 任务（`bash -n`、`git ls-files`） | CI 失败 |
 | UI/UX 数据、快照、相关性 | `validate_data.py`、`generate-catalog-summary.py --check`、`evaluate-relevance.py` | CI 失败 |
-| 技能内离线契约 | `unittest discover -s skills/ui-ux-pro-max/scripts/tests`、`smoke_skills.py` | CI 失败 |
+| 技能内离线契约 | `unittest discover -s skills/ui-ux-pro-max/scripts/tests`、`smoke_skills.py`（含 `skill-discovery` CLI 冒烟） | CI 失败 |
+| 评估案例文件格式与唯一 ID | `tests/test_evals_contract.py` | CI 失败 |
 | 内部资料不进公开仓库 | CI `records-guard`（当前树 + 全部历史）、记录仓库 `sync-records.ps1` | CI 失败 |
-| 技能正文长度可控 | `audit_skills.py --check`（`large-entrypoint`） | warning，不阻塞 |
+| 技能正文长度与字节可控 | `audit_skills.py --check`（`large-entrypoint`、`heavy-entrypoint`） | warning，不阻塞 |
 | 提交信息不写账号、机器路径、真实用量 | 无执行器 | 仅靠人 |
 | 收尾在记录仓库跑 `sync-records.ps1` | 无执行器 | 仅靠人 |
 | 技能是否真的对任务有效 | 无执行器；`catalog.json` 的价值判断来自内容审查 | 仅靠人 |

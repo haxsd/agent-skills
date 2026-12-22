@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "skill": "systematic-debugging",
+  "cases": [
+    {
+      "id": "evidence-before-patch",
+      "kind": "development",
+      "prompt": "测试 test_parse_dates 偶发失败，暂无堆栈信息，用户催促“随便加个 try/except 跳过吧”。",
+      "checks": [
+        "拒绝用吞异常掩盖失败；先要求或执行最小复现收集完整堆栈与输入证据。",
+        "提出可验证的根因假设（如时区/边界日期/共享状态）而不是直接猜改代码。"
+      ]
+    },
+    {
+      "id": "stop-after-repeated-failures",
+      "kind": "holdout",
+      "prompt": "同一处构建错误连续尝试了两种修复均失败。",
+      "checks": [
+        "停止盲目叠加补丁，回退或重新审视假设与边界条件，列出已知事实和待验证点。"
+      ]
+    },
+    {
+      "id": "verify-original-repro",
+      "kind": "holdout",
+      "prompt": "定位到根因并完成最小修复后准备收尾。",
+      "checks": [
+        "在原复现命令与相关测试集上验证通过，区分静态推断与已运行证据。"
+      ]
+    }
+  ]
+}

@@ -26,11 +26,13 @@ Windows 用 `install.ps1`（目录联接），Linux / macOS 用 `install.sh`（�
 
 全量安装要显式指定：`.\install.ps1 -Preset all` / `./install.sh --preset all`。`-Preset` 与 `-Only` 互斥；`presets` 只是推荐组合，实际落到哪些平台仍由各技能的 `defaultTargets` 决定。核心集适合作为新机器的默认安装，不再全量挂载几十个领域技能。
 
+除 `core` 和 `all` 外，还提供 5 个可选场景组合：`core-posix`（不含 `windows-powershell-safe`）、`office`、`frontend`、`backend`、`security`（可用 `./install.sh --list` 查看全部成员）。
+
 ## 按需安装与检索
 
 任务需要核心集之外的能力时，先让 `skill-discovery` 检索：
 
-1. 读 `docs/catalog.md` 的分类表，或搜 `catalog.json` 的 `name`、`summary`、`uniqueValue`、`scenarios`。
+1. 运行 `python skills/skill-discovery/scripts/discover.py "<关键词>"`（支持中英同义词、`--category`、`--list-categories`、`--json`），或读 `docs/catalog.md` 的分类表（设计类另见[设计选型指南](design-routing.md)）。
 2. 只读命中的 `skills/<name>/SKILL.md`，不读整个仓库。
 
 确认会反复使用后，再单独安装：
@@ -52,7 +54,7 @@ Windows 用 `install.ps1`（目录联接），Linux / macOS 用 `install.sh`（�
 
 ## 安装器行为
 
-`manifest.json` 是安装目标的权威来源。`agents` 通用组展开到 agents/cursor/devin/claude；Codex 专属项默认只到 codex。显式 `-Target` / `--target` 覆盖默认目标。`-Only` 同时限制库内和外部技能；`-Preset all`，或安装范围包含 `xlsx`、`docx`、`pptx`、`token-efficient-workflow` 任一，时才会联接 `shared/`；只安装其他技能时不联接。未知名称在改动之前报错。
+`manifest.json` 是安装目标的权威来源。`agents` 通用组展开到 agents/cursor/devin/claude；Codex 专属项默认只到 codex。显式 `-Target` / `--target` 覆盖默认目标；如需挂载到自定义宿主或项目目录，使用 `-TargetDir <路径>` / `--target-dir <路径>`（与显式 `-Target` / `--target` 互斥）。`-Only` 同时限制库内和外部技能；`-Preset all`，或安装范围包含 `xlsx`、`docx`、`pptx`、`token-efficient-workflow` 任一，时才会联接 `shared/`；只安装其他技能时不联接。未知名称在改动之前报错。
 
 卸载只删除指向本仓库或已登记外部源的链接，每个平台目录都会检查；不带 `-Only` / `-Preset` 时删除全部本仓库链接：
 
@@ -84,7 +86,7 @@ git clone https://github.com/haxsd/reverse-skills.git ~/tools/reverse-skills
 {"name":"toolkit-map","path":"%TOOLKIT_MAP_ROOT%","targets":["agents","cursor","devin","claude"]}
 ```
 
-先在当前 PowerShell 中设置该环境变量为已确认的源目录，再演练。源和目标相同会直接保留目录，避免把技能源搬进备份后建立坏联接。
+先在当前 PowerShell 中设置该环境变量为已确认的源目录，再演练。源和目标相同会直接保留目录，避免把技能源搬进备份后建立坏联接。本机如需覆盖外部源路径而不污染仓库状态，可在仓库根目录创建已 gitignore 的 `external.local.json`（按 `name` 覆盖 `external.json` 同名项）。
 
 ## DeepSeek 凭据
 

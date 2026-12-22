@@ -55,6 +55,8 @@ Before adding or retiring a skill, check the [catalog](docs/catalog.md), update 
 ## Docs
 
 - [Catalog](docs/catalog.md)
+- [Design skill routing guide](docs/guides/design-routing.md)
+- [Ecosystem and rules layering](docs/guides/ecosystem.md)
 - [Installation guide](docs/guides/installation.md)
 - [Maintenance guide](docs/guides/maintenance.md)
 - [Documentation index](docs/README.md)

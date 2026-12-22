@@ -241,6 +241,9 @@ def inspect(root, catalog):
         if row["lines"] > 500:
             add("warning", "large-entrypoint", row["path"],
                 f"{row['lines']} lines; use progressive disclosure")
+        if row["entryBytesLF"] > 20480:
+            add("warning", "heavy-entrypoint", row["path"],
+                f"{row['entryBytesLF']} bytes; consider splitting details into references/")
         if entry["state"] == "active" and name in manifest_map:
             cached = manifest_map[name]
             for field, actual in (("files", len(files)), ("bytes", total_bytes),

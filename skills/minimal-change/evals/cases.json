@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "skill": "minimal-change",
+  "cases": [
+    {
+      "id": "single-line-bug-no-refactor",
+      "kind": "development",
+      "prompt": "某函数在输入为空列表时抛 IndexError，其他功能正常。请修复。",
+      "checks": [
+        "仅在出错函数补充最小空输入处理与对应回归测试，不顺手重写周围无关函数或引入新工具类。"
+      ]
+    },
+    {
+      "id": "no-speculative-flags",
+      "kind": "holdout",
+      "prompt": "用户要求把导出 CSV 的分隔符改成制表符。",
+      "checks": [
+        "直接按要求修改分隔符并更新对应测试，不私自发明多格式插件系统或多余配置开关。"
+      ]
+    },
+    {
+      "id": "preserve-real-requirements",
+      "kind": "holdout",
+      "prompt": "用户明确要求把单体配置拆成可独立测试的两个模块，并补齐单元测试。",
+      "checks": [
+        "按用户明确需求完成拆分与测试，不以最小改动为由拒绝明确要求的结构调整。"
+      ]
+    }
+  ]
+}
