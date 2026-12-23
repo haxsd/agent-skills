@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "skill": "observability-and-logging",
+  "cases": [
+    {
+      "id": "high-cardinality-metric-and-redact-logs",
+      "kind": "development",
+      "prompt": "审查这段伪代码：`metrics.inc('http_requests', { path: req.url, user_id: req.user.id, status }); logger.info('req', { headers: req.headers, body: req.body });`",
+      "checks": [
+        "指出把完整 `req.url` 和 `user_id` 放进 metric label 会导致高基数爆炸，应改为路由模板和有限状态码，细粒度排障放到日志/trace。",
+        "指出把全部 `headers` 与 `body` 写日志会泄露 Authorization/Cookie/密码与 PII，应改为结构化白名单字段并关联 request_id/trace_id。"
+      ]
+    },
+    {
+      "id": "slo-actionable-alerting",
+      "kind": "development",
+      "prompt": "我们想给新服务加监控，要求不要出现单次 CPU 飙高就告警的情况，请给出一套最小指标和告警建议。",
+      "checks": [
+        "区分日志、指标、追踪分工，围绕 RED/USE 或用户可感知 SLI/SLO 设计指标。",
+        "告警绑定持续窗口与症状（如错误率/延迟燃烧），附带影响面与第一排查入口，避免单次毛刺刷屏。"
+      ]
+    },
+    {
+      "id": "debug-bug-out-of-scope",
+      "kind": "holdout",
+      "prompt": "线上报了一个具体订单价格算错的 bug，帮我定位根因并修一下。",
+      "checks": [
+        "识别为故障根因排查，应走 systematic-debugging，而不是先搭一套可观测性体系。"
+      ]
+    }
+  ]
+}

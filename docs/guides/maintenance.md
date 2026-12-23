@@ -82,6 +82,7 @@ CI 在 Ubuntu 和 Windows 上运行这些离线检查、UI/UX 数据校验、快
 | UI/UX 数据、快照、相关性 | `validate_data.py`、`generate-catalog-summary.py --check`、`evaluate-relevance.py` | CI 失败 |
 | 技能内离线契约 | `unittest discover -s skills/ui-ux-pro-max/scripts/tests`、`smoke_skills.py`（含 `skill-discovery` CLI 冒烟） | CI 失败 |
 | 评估案例文件格式与唯一 ID | `tests/test_evals_contract.py` | CI 失败 |
+| 技能 description 触发词重叠检查 | `skills/agent-evals/scripts/check_trigger_overlap.py`（可选门禁 `--fail-above`） | 默认提示，设阈值时可失败 |
 | 内部资料不进公开仓库 | CI `records-guard`（当前树 + 全部历史）、记录仓库 `sync-records.ps1` | CI 失败 |
 | 技能正文长度与字节可控 | `audit_skills.py --check`（`large-entrypoint`、`heavy-entrypoint`） | warning，不阻塞 |
 | 提交信息不写账号、机器路径、真实用量 | 无执行器 | 仅靠人 |

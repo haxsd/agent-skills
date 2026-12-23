@@ -37,6 +37,17 @@ SYNONYMS: dict[str, tuple[str, ...]] = {
     "eval": ("agent-evals", "评估", "评测"),
     "评估": ("agent-evals", "eval"),
     "评测": ("agent-evals", "eval"),
+    "docker": ("docker-and-compose", "dockerfile", "compose", "容器"),
+    "容器": ("docker-and-compose", "dockerfile", "docker", "compose"),
+    "迁移": ("database-migrations", "migration", "schema", "零停机"),
+    "migration": ("database-migrations", "迁移", "schema"),
+    "日志": ("observability-and-logging", "可观测", "logging", "tracing"),
+    "可观测": ("observability-and-logging", "日志", "otel", "metrics"),
+    "otel": ("observability-and-logging", "可观测", "tracing"),
+    "发版": ("release-engineering", "release", "changelog", "版本"),
+    "release": ("release-engineering", "发版", "changelog"),
+    "changelog": ("release-engineering", "发版", "release"),
+    "cli": ("agent-cli-design", "命令行", "json"),
 }
 
 PRIORITY_RANK = {"P0": 0, "P1": 1, "P2": 2}

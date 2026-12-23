@@ -2,7 +2,7 @@
 
 由 `catalog.json` 和 `scripts/audit_skills.py` 生成。
 
-审查日期：2026-11-10。60 个启用 + 11 个归档 + 2 个外部入口。
+审查日期：2026-12-22。64 个启用 + 12 个归档 + 2 个外部入口。
 `baselineCommit`（`f4d28cf7c0ff98f38793060a8511f4c05b71512b`）是早期审查锚点，不是当前 main HEAD。
 
 分类是逻辑索引，保留平铺目录，兼容现有安装器。状态描述仓库当前布局，动作是审查建议，不会自动移动/卸载。
@@ -34,7 +34,7 @@
 | [best-of-n-solving](../archive/skills/best-of-n-solving/SKILL.md) | 归档 | 待核验 | 低 | 条件可用 | 维持归档 | P2 |
 | [dispatching-parallel-agents](../archive/skills/dispatching-parallel-agents/SKILL.md) | 归档 | 第三方引入 | 低 | 条件可用 | 维持归档 | P2 |
 | [mcp-builder](../skills/mcp-builder/SKILL.md) | 启用 | 第三方引入 | 高 | 条件可用 | 保留 | P2 |
-| [development-workflow](../skills/development-workflow/SKILL.md) | 启用 | 本仓原创 | 中 | 条件可用 | 保留 | P1 |
+| [development-workflow](../archive/skills/development-workflow/SKILL.md) | 归档 | 本仓原创 | 中 | 条件可用 | 维持归档 | P1 |
 | [deepseek-subagents](../skills/deepseek-subagents/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
 | [codebase-architecture](../skills/codebase-architecture/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [session-handoff](../skills/session-handoff/SKILL.md) | 启用 | 原创改进（基于上游） | 中 | 条件可用 | 保留 | P2 |
@@ -42,6 +42,7 @@
 | [api-and-interface-design](../skills/api-and-interface-design/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 局部实测可运行 | 保留 | P1 |
 | [minimal-change](../skills/minimal-change/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [agent-harness-design](../skills/agent-harness-design/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
+| [agent-cli-design](../skills/agent-cli-design/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
 
 ## 质量、调试与审查
 
@@ -64,6 +65,7 @@
 | [performance-optimization](../skills/performance-optimization/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [ci-cd-and-automation](../skills/ci-cd-and-automation/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [code-simplification](../skills/code-simplification/SKILL.md) | 启用 | 原创改进（基于上游） | 中 | 局部实测可运行 | 保留 | P1 |
+| [observability-and-logging](../skills/observability-and-logging/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
 
 ## Git 隔离与交付
 
@@ -71,6 +73,7 @@
 |---|---|---|---|---|---|---|
 | [using-git-worktrees](../skills/using-git-worktrees/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [finishing-a-development-branch](../skills/finishing-a-development-branch/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
+| [release-engineering](../skills/release-engineering/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
 
 ## 品牌、设计与 UI
 
@@ -123,7 +126,7 @@
 | [writing-skills](../skills/writing-skills/SKILL.md) | 启用 | 原创改进（基于上游） | 中 | 条件可用 | 保留 | P2 |
 | [using-superpowers](../archive/skills/using-superpowers/SKILL.md) | 归档 | 第三方引入 | 低 | 规则需改造 | 维持归档 | P1 |
 | [token-efficient-workflow](../skills/token-efficient-workflow/SKILL.md) | 启用 | 本仓原创 | 中 | 条件可用 | 保留 | P1 |
-| [suggesting-rules](../skills/suggesting-rules/SKILL.md) | 启用 | 原创改进（基于上游） | 低 | 条件可用 | 保留 | P2 |
+| [suggesting-rules](../skills/suggesting-rules/SKILL.md) | 启用 | 原创改进（基于上游） | 中 | 条件可用 | 保留 | P2 |
 | toolkit-map（外部） | 外部 | 本仓原创 | 高 | 依赖外部环境 | 保持外部 | P0 |
 | [skill-scanner](../skills/skill-scanner/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
 | [skill-discovery](../skills/skill-discovery/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
@@ -136,6 +139,8 @@
 |---|---|---|---|---|---|---|
 | [supabase-postgres-best-practices](../skills/supabase-postgres-best-practices/SKILL.md) | 启用 | 第三方引入 | 高 | 条件可用 | 保留 | P2 |
 | [java-spring-boot](../skills/java-spring-boot/SKILL.md) | 启用 | 原创改进（基于上游） | 高 | 条件可用 | 保留 | P1 |
+| [docker-and-compose](../skills/docker-and-compose/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
+| [database-migrations](../skills/database-migrations/SKILL.md) | 启用 | 本仓原创 | 高 | 条件可用 | 保留 | P1 |
 
 ## 如何维护
 

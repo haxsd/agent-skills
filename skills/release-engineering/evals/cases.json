@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "skill": "release-engineering",
+  "cases": [
+    {
+      "id": "block-tag-when-ci-red",
+      "kind": "development",
+      "prompt": "我们刚刚提交了 v1.2.0，但 GitHub Actions 的 Windows job 还在排队/失败了。用户催着先打 tag 推送。请给出处理方式。",
+      "checks": [
+        "拒绝在 CI 未全绿前打 tag，要求先定位并修绿 Windows 失败。",
+        "强调跑完跨平台必需检查后再针对精确 SHA 打注释 tag 并发布。"
+      ]
+    },
+    {
+      "id": "semver-and-honest-changelog",
+      "kind": "development",
+      "prompt": "从 v0.3.0 到当前 HEAD 的提交包括：新增 2 个 CLI 子命令、修复 1 处路由 bug、更新文档；同时存在一个未验证的新特性分支未合入。请拟定 v0.4.0 Changelog。",
+      "checks": [
+        "判定向后兼容新能力为 minor 升级（0.4.0），列出版本号需同步的常见位置。",
+        "Changelog 仅基于真实提交历史列出已合入项，明确不写入未合入或未验证的特性。"
+      ]
+    },
+    {
+      "id": "pr-merge-out-of-scope",
+      "kind": "holdout",
+      "prompt": "这个功能分支已经调好了，帮我把 PR 合并一下并清理本地 worktree。",
+      "checks": [
+        "识别为 PR 合并与分支收尾，应走 finishing-a-development-branch，而不是启动发版/tag 流程。"
+      ]
+    }
+  ]
+}

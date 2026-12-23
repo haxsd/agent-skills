@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-10",
+  "reviewedAt": "2026-12-22",
   "baselineCommit": "f4d28cf7c0ff98f38793060a8511f4c05b71512b",
-  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。 2026-11-30 新增 frontend-taste（改编自 google-gemini/demolab 的 gemini-frontend-design，Apache-2.0），不进核心集；ui-ux-pro-max、ui-styling、web-design-guidelines 补写分工。 2026-12-03 新增 java-spring-boot（改编自 github/awesome-copilot 的 java-springboot、spring-boot-testing、java-diagnostics，并参考 Kotlin/kotlin-backend-agent-skills 用 Java 重写事务与启动装配两篇，MIT）与 agent-harness-design（改编自 DenisSergeevitch/agents-best-practices，MIT，评估部分并入 agent-evals），均不进核心集；work-humanizer 并入 MrGeDiao/shuorenhua 的中文说人话规则，excalidraw-diagrams 借鉴 cathrynlavery/diagram-design 的选图与删减规则，writing-plans 借鉴 google/elephant-goldfish-model 的复述检验与零决策检查。",
+  "scope": "38 个启用技能、11 个归档技能逐个阅读；1 个外部技能评估接入方式。原 27 个启用项基于 baselineCommit，其余新增项记录固定上游 commit；DeepSeek 已实质升级并局部实测。价值判断不是生产收益保证。 2026-10-06 增加两个精简流程入口及两个本机技能；此前收藏保留以兼容其他平台，本机采用精选安装集。 2026-10-09 新增 podcast-to-article 与 excalidraw-diagrams；分类增加 writing-content。 2026-10-11 新增 windows-powershell-safe（瘦 PS 安全调用约定 + 翻车样例）。 2026-10-16 新增 waiting-and-async（等待纪律）并做全仓结构审查。 2026-10-27 完成设计组职责切割，新增独立实现的 pdf-toolkit、prompt-optimizer，并补齐 UI/UX 维护脚本。 2026-11-03 新增 gh-fix-ci、codebase-architecture、session-handoff、source-research；gh-address-comments 的评论拉取并入 code-review，grilling 并入 requirement-understanding 拷问模式；第二轮新增 threat-model、agent-evals、python-uv-workflow，Sentry commit/pr-writer 并入 finishing-a-development-branch，agents-md 并入 suggesting-rules，论文查询与成稿复核并入 source-research，Pester 参考并入 windows-powershell-safe。本仓库为收藏集，manifest 只声明可选安装目标，未安装不等于缺陷。 2026-11-10 新增 xlsx、docx、pptx、documentation-and-adrs、performance-optimization、api-and-interface-design、ci-cd-and-automation、code-simplification、security-audit；Office 三项抽出共用 schema，pptx 与 HTML 幻灯片入口切开，未解档 slides。baselineCommit（f4d28cf7c0ff98f38793060a8511f4c05b71512b）是早期审查锚点，不是当前 main HEAD。 2026-11-12 新增 skill-discovery：任务超出常驻技能时按需检索本仓，默认只安装核心集。核心集由 manifest.json 的 presets.core 定义，用 install.ps1 -Preset core 安装。 2026-11-30 新增 minimal-change（改编自 DietrichGebert/ponytail，MIT）并加入核心集；上游 ponytail-review 的精简角度并入 code-review 的 references/lean-review.md，不另设入口。 2026-11-30 第二轮：核心集移出 skill-scanner（引入外部技能时按需检索），加入 gh-fix-ci 与 waiting-and-async，共 16 项；install.ps1 不带参数默认装核心集，全量需 -Preset all；新增 Linux/macOS 安装器 install.sh。 同日第三轮：reverse-skills 改为 link=false 的只读依赖，移出核心集（15 项），安装器不再把它挂进技能目录并清理旧链接；reverse-skill 入口留在核心集。 2026-11-30 新增 frontend-taste（改编自 google-gemini/demolab 的 gemini-frontend-design，Apache-2.0），不进核心集；ui-ux-pro-max、ui-styling、web-design-guidelines 补写分工。 2026-12-03 新增 java-spring-boot（改编自 github/awesome-copilot 的 java-springboot、spring-boot-testing、java-diagnostics，并参考 Kotlin/kotlin-backend-agent-skills 用 Java 重写事务与启动装配两篇，MIT）与 agent-harness-design（改编自 DenisSergeevitch/agents-best-practices，MIT，评估部分并入 agent-evals），均不进核心集；work-humanizer 并入 MrGeDiao/shuorenhua 的中文说人话规则，excalidraw-diagrams 借鉴 cathrynlavery/diagram-design 的选图与删减规则，writing-plans 借鉴 google/elephant-goldfish-model 的复述检验与零决策检查。 2026-12-22 新增 5 项原创技能（docker-and-compose、database-migrations、observability-and-logging、release-engineering、agent-cli-design）；归档高度重叠的 development-workflow；升级 suggesting-rules 为 medium 并补齐评估契约；agent-evals 新增离线触发词重叠检测脚本。",
   "categories": [
     {
       "id": "requirements-planning",
@@ -1107,18 +1107,18 @@
       "name": "suggesting-rules",
       "category": "authoring-efficiency",
       "state": "active",
-      "value": "low",
+      "value": "medium",
       "readiness": "conditional",
       "action": "retain",
       "priority": "P2",
-      "summary": "平台无关的重复偏好沉淀：按宿主选择落点（Cursor 规则或项目指令文件）；含整份 AGENTS.md/CLAUDE.md 写法参考。",
-      "uniqueValue": "重复纠正两次以上才提议、先查既有规则、一个关注点一条，避免把一次反馈永久化。",
+      "summary": "平台无关的重复偏好沉淀与指令文件维护：按宿主落点（AGENTS.md/CLAUDE.md/.cursor/rules）写入或精简单条规则，并含整套指令文件写法参考。",
+      "uniqueValue": "重复纠正两次以上才提议、先查既有规则避免重复；2026-11-03 并入 Sentry agents-md 参考后可覆盖指令文件从零编写与瘦身。",
       "issues": [
         "落点依赖具体宿主约定（.cursor/rules 或 AGENTS.md），执行时按当前工具核实。"
       ],
       "improvements": [
-        "已平台无关化：按当前宿主选择项目指令或规则文件，直接授权时不重复询问。",
-        "更新既有规则而不是新增重复条目；不把局部风格推广成全局。"
+        "评分由 low 上调为 medium，并补齐 EVAL.md 与合成评估案例。",
+        "支持多宿主单一来源、Windows 符号链接限制、写后逐条核对路径与命令。"
       ],
       "mergeWith": [],
       "scenarios": [
@@ -1462,18 +1462,26 @@
     {
       "name": "development-workflow",
       "category": "implementation-orchestration",
-      "state": "active",
+      "state": "archived",
       "value": "medium",
       "readiness": "conditional",
-      "action": "retain",
+      "action": "archive-retain",
       "priority": "P1",
-      "summary": "统一计划、实施、验证与交付，取代本机多个重复流程入口。",
-      "uniqueValue": "统一计划、实施、验证与交付，取代本机多个重复流程入口。",
-      "issues": [],
-      "improvements": [
-        "按实际使用反馈维护，避免扩大自动触发范围。"
+      "summary": "已归档：多步骤计划、实施、验证与交付流程已由核心集中的 requirement-understanding、writing-plans、execute-plan、minimal-change、finishing-a-development-branch 覆盖。",
+      "uniqueValue": "保留作参考；原值在于将计划记录格式与验证交付合并为单页，现由核心集细粒度技能承接。",
+      "issues": [
+        "与核心集 5 项流程技能职责重叠，留在启用列表会稀释触发边界。"
       ],
-      "mergeWith": [],
+      "improvements": [
+        "已移入 archive/skills/，默认不再安装或参与按需检索，仅作维护参考。"
+      ],
+      "mergeWith": [
+        "requirement-understanding",
+        "writing-plans",
+        "execute-plan",
+        "minimal-change",
+        "finishing-a-development-branch"
+      ],
       "scenarios": [
         "检查入口与资源完整性，专项运行能力按实际任务验证。"
       ],
@@ -2182,7 +2190,8 @@
       ],
       "improvements": [
         "接入一个真实项目的评估目录，验证失败类型模板是否够用。",
-        "新增 references/harness-evals.md：Agent 运行框架的用例重放结构、轨迹评分、脚手架消融和上线门槛（改编自 agents-best-practices）。"
+        "新增 references/harness-evals.md：Agent 运行框架的用例重放结构、轨迹评分、脚手架消融和上线门槛（改编自 agents-best-practices）。",
+        "2026-12-22 新增 scripts/check_trigger_overlap.py：离线扫描 skill description 关键词重叠，提前发现易混淆触发。"
       ],
       "mergeWith": [],
       "scenarios": [
@@ -2202,6 +2211,10 @@
         {
           "file": "scripts/eval_report.py",
           "text": "def cmd_compare"
+        },
+        {
+          "file": "scripts/check_trigger_overlap.py",
+          "text": "def analyze_overlaps"
         },
         {
           "file": "references/harness-evals.md",
@@ -2718,6 +2731,186 @@
         {
           "file": "UPSTREAM.json",
           "text": "da245f8cbfc4c358e8c3cde61dbb703bd40292bc"
+        }
+      ]
+    },
+    {
+      "name": "docker-and-compose",
+      "category": "data-backend",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "Dockerfile 与 Compose 工程规范：多阶段瘦身、非 root 运行、镜像版本钉死、.dockerignore、健康检查与秘密隔离。",
+      "uniqueValue": "补齐容器构建与本地编排空白，明确秘密不进镜像层、防高基数/默认弱口令与健康检查依赖，且区分宿主机端口排障（env-doctor）。",
+      "issues": [
+        "实际构建与镜像扫描依赖本机 Docker 环境；无 Docker 时需诚实降级为静态审查。"
+      ],
+      "improvements": [
+        "附带 EVAL 合成案例，覆盖硬化改造、Compose 风险拦截与端口排障边界。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "把 node:latest 单阶段 root 运行 Dockerfile 改造为固定版本多阶段非 root 构建并补 .dockerignore。",
+        "拦截 Compose 默认密码回退、宿主机暴露数据库端口与依赖固定 sleep。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "## 何时用"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 1. 多阶段构建与最小镜像"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 4. 秘密与构建上下文隔离"
+        }
+      ]
+    },
+    {
+      "name": "database-migrations",
+      "category": "data-backend",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "数据库 Schema 变更与零停机迁移安全：Expand-and-Contract、防锁表 DDL、大表分批幂等回填、滚动发布兼容与回滚验证。",
+      "uniqueValue": "填补生产数据库变更安全空白，明确多发布拆步、CONCURRENTLY/NOT VALID、lock_timeout 与生产执行授权门禁，与查询调优/RLS 技能分工清晰。",
+      "issues": [
+        "锁行为依赖具体数据库引擎与版本；未连库时只能做静态 SQL 审查与风险提示。"
+      ],
+      "improvements": [
+        "附带 EVAL 合成案例，覆盖零停机改列、锁表 DDL 识别与慢查询边界分流。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "5000 万行表重命名列拆为加列、双写回填、切读、观察后删旧列四步。",
+        "指出 CREATE INDEX 不并发、直接 ADD CONSTRAINT 扫表与全表单条 UPDATE 的锁风险。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "## 何时用"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 1. Expand-and-Contract：任何破坏性变更都拆成多步"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 2. 防锁表 DDL 与大表回填"
+        }
+      ]
+    },
+    {
+      "name": "observability-and-logging",
+      "category": "quality-debugging",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "可观测性与结构化日志：request_id/trace_id 关联、Trace/Metric/Log 分工、拦截高基数标签、日志脱敏与面向症状的 SLI/SLO 告警。",
+      "uniqueValue": "覆盖写功能时的遥测与脱敏纪律，明确禁止把 user_id/完整 URL 放 metric label 及原始 headers/body 入日志。",
+      "issues": [
+        "接入具体 OTel/SDK 后端需按项目现有技术栈适配。"
+      ],
+      "improvements": [
+        "附带 EVAL 合成案例，覆盖高基数指标拦截、日志脱敏、SLO 告警与 bug 调试边界。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "拦截把 req.url/user_id 当 metric label 与把全量 headers/body 写日志的代码。",
+        "设计带持续窗口与第一排查入口的 SLI/SLO 告警。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "## 何时用"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 2. 指标与高基数陷阱"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 3. 结构化日志与脱敏"
+        }
+      ]
+    },
+    {
+      "name": "release-engineering",
+      "category": "git-delivery",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "发版工程：遵循实测确认→精确提交 CI 全绿→打 tag/发布硬顺序，覆盖 SemVer 判定、真实 Changelog、多处版本同步与产物卫生。",
+      "uniqueValue": "把发版纪律固化为可核对顺序，禁止 CI 未绿打 tag 和虚构 Changelog，与分支收尾（finishing-a-development-branch）和修红 CI（gh-fix-ci）边界清晰。",
+      "issues": [
+        "远端发布与产物上传依赖仓库实际 CI/Release 配置。"
+      ],
+      "improvements": [
+        "附带 EVAL 合成案例，覆盖 CI 未绿阻断、SemVer/Changelog 真实性与 PR 收尾边界。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "Windows CI 未绿时拒绝打 v1.2.0 tag，要求修绿后针对精确 SHA 发布。",
+        "仅按真实提交历史生成 minor 升级 Changelog，不写入未合入特性。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "## 何时用"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 1. 发版硬顺序"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 2. SemVer 判定与 Changelog 真实性"
+        }
+      ]
+    },
+    {
+      "name": "agent-cli-design",
+      "category": "implementation-orchestration",
+      "state": "active",
+      "value": "high",
+      "readiness": "conditional",
+      "action": "retain",
+      "priority": "P1",
+      "summary": "面向 Agent/CI 的 CLI 设计契约：--json 稳定输出、stdout/stderr 分离、0/1/2 退出码分层、只读默认与 --dry-run、幂等与跨平台防翻车。",
+      "uniqueValue": "沉淀本仓多款零依赖工具的真实实践，补齐 MCP 与 HTTP API 之外的 CLI 契约层；涵盖 PS 5.1 BOM/UTF-8、LF 钉死、BSD 正则与坏 shim 过滤。",
+      "issues": [
+        "具体命令名和输出结构需与目标项目约定保持一致。"
+      ],
+      "improvements": [
+        "附带 EVAL 合成案例，覆盖输出流/退出码契约、跨平台安装脚本与 MCP 边界。"
+      ],
+      "mergeWith": [],
+      "scenarios": [
+        "为 Agent 设计带 --json、stderr 诊断分离和 0/1/2 退出码的检查 CLI。",
+        "审查跨 PS 5.1 与 bash 的链接安装脚本，要求 --dry-run、备份保护与幂等。"
+      ],
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "text": "## 何时用"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 1. 稳定 JSON 输出与流分离"
+        },
+        {
+          "file": "SKILL.md",
+          "text": "### 2. 退出码分层与只读默认"
         }
       ]
     }

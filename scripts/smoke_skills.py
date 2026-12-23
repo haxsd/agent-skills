@@ -99,6 +99,16 @@ def main():
 
     record("Skill discovery CLI", discovery_query)
 
+    def trigger_overlap_query():
+        out = run([sys.executable, ROOT / "skills/agent-evals/scripts/check_trigger_overlap.py", "--top", "5", "--json"])
+        payload = json.loads(out)
+        if payload.get("count", 0) < 50 or "pairs" not in payload:
+            raise AssertionError("unexpected trigger overlap output")
+        return {"count": payload["count"], "topPairs": len(payload["pairs"]),
+                "maxJaccard": payload.get("maxJaccard")}
+
+    record("Trigger overlap analyzer", trigger_overlap_query)
+
     with tempfile.TemporaryDirectory(prefix="agent-skills-smoke-") as raw:
         project = Path(raw)
         (project / "docs").mkdir()

@@ -4,7 +4,7 @@
 
 ```text
 ┌─────────────────────────── agent-skills (本仓) ───────────────────────────┐
-│  15 项核心集常驻 + skill-discovery (discover.py) 按需检索其余 45 项启用技能 │
+│  15 项核心集常驻 + skill-discovery (discover.py) 按需检索其余 49 项启用技能 │
 │  来源/风险治理：audit_skills.py + skill-scanner + records-guard            │
 └──────────────────┬──────────────────────────────────────┬─────────────────┘
                    │ link=true (external.json)            │ link=false (只读依赖)
@@ -25,5 +25,7 @@
 
 - **后台命令等待纪律**（`waiting-and-async`）：无并行任务时直接结束回合等待通知，不轮询或 `sleep`。
 - **令牌效率规则**（`shared/token-efficiency-rules.md`）：批量读改、限制 noisy 日志、及时交接上下文。
+
+可直接粘贴到宿主全局规则的精简片段见 [shared/host-rules-snippet.md](../../shared/host-rules-snippet.md)。
 
 日常流程技能（需求分流、最小改动、调试、测试、审查、交付）留在 `presets.core`；领域技能留在仓库，由 `skill-discovery` 的 `scripts/discover.py` 按需检索。

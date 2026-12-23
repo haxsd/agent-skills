@@ -30,6 +30,12 @@ class SkillDiscoveryTests(unittest.TestCase):
         self.assertIn("pptx", [item["name"] for item in res_ppt["results"]])
         res_ai = discover.search_catalog(ROOT, "去AI腔", limit=5)
         self.assertIn("work-humanizer", [item["name"] for item in res_ai["results"]])
+        res_docker = discover.search_catalog(ROOT, "容器", limit=5)
+        self.assertIn("docker-and-compose", [item["name"] for item in res_docker["results"]])
+        res_mig = discover.search_catalog(ROOT, "迁移", limit=5)
+        self.assertIn("database-migrations", [item["name"] for item in res_mig["results"]])
+        res_rel = discover.search_catalog(ROOT, "发版", limit=5)
+        self.assertIn("release-engineering", [item["name"] for item in res_rel["results"]])
 
     def test_excludes_archived_and_self(self):
         res = discover.search_catalog(ROOT, "brainstorming", limit=10)

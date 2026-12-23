@@ -439,7 +439,7 @@ toolkit-map · 外部 · **本仓原创**
 
 ## development-workflow
 
-[development-workflow](skills/development-workflow/SKILL.md) · 启用 · **本仓原创**
+[development-workflow](archive/skills/development-workflow/SKILL.md) · 归档 · **本仓原创**
 
 原创贡献者：agent-skills contributors。
 - 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
@@ -890,3 +890,63 @@ toolkit-map · 外部 · **本仓原创**
 
 本仓贡献：
 - SKILL.md 中文精简改写，去掉联网自我更新步骤；只收 11 篇核心参考，评估部分并入 agent-evals。
+
+## docker-and-compose
+
+[docker-and-compose](skills/docker-and-compose/SKILL.md) · 启用 · **本仓原创**
+
+原创贡献者：agent-skills contributors。
+- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
+
+本仓贡献：
+- 本仓原创 Dockerfile 与 Compose 硬化流程：多阶段最小镜像、非 root、版本钉死、.dockerignore、健康检查与秘密隔离。
+
+只读原则优先；未内置并复制第三方仓库文本。
+
+## database-migrations
+
+[database-migrations](skills/database-migrations/SKILL.md) · 启用 · **本仓原创**
+
+原创贡献者：agent-skills contributors。
+- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
+
+本仓贡献：
+- 本仓原创零停机数据库迁移方法：Expand-and-Contract、防锁表 DDL、大表分批回填、滚动发布兼容与回滚验证。
+
+跨引擎通用风险框架，不绑定特定 ORM。
+
+## observability-and-logging
+
+[observability-and-logging](skills/observability-and-logging/SKILL.md) · 启用 · **本仓原创**
+
+原创贡献者：agent-skills contributors。
+- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
+
+本仓贡献：
+- 本仓原创可观测性约定：Trace/Metric/Log 分工、request_id/trace_id 关联、高基数拦截、日志脱敏与 SLI/SLO 告警。
+
+示例概念通用，不依赖特定付费平台。
+
+## release-engineering
+
+[release-engineering](skills/release-engineering/SKILL.md) · 启用 · **本仓原创**
+
+原创贡献者：agent-skills contributors。
+- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
+
+本仓贡献：
+- 本仓原创发版硬顺序与门禁：实测确认、精确提交 CI 全绿、SemVer 判定、真实 Changelog 与产物卫生。
+
+适用于多平台公开发布与内部服务发版。
+
+## agent-cli-design
+
+[agent-cli-design](skills/agent-cli-design/SKILL.md) · 启用 · **本仓原创**
+
+原创贡献者：agent-skills contributors。
+- 原创维护仓库：[https://github.com/haxsd/agent-skills](https://github.com/haxsd/agent-skills)。
+
+本仓贡献：
+- 本仓原创面向 Agent 的 CLI 设计契约：--json、stdout/stderr 分离、0/1/2 退出码、只读默认、幂等与跨平台防翻车。
+
+沉淀本仓零依赖工具与安装器的通用实践。

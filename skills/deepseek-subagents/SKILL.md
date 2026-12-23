@@ -9,6 +9,13 @@ description: 显式启用 Codex CLI 执行型 DeepSeek V4.1 Flash 子代理，�
 
 ## 路线选择（显式高级路线）
 
+| 场景 | 选哪个路线 |
+|---|---|
+| 常规有界分析/实现/测试/审查（默认） | `deepseek-subagent-orchestration`（API worker，受限文件工具） |
+| 需完整 Codex CLI 进程、任意本机工具链或独立 worktree | `deepseek-subagents`（本技能，显式高级路线） |
+
+同一工作块**只选一条路线**，绝不 API 与 CLI 混跑。
+
 这是**进程级**DeepSeek 路线：每个任务启动独立 Codex CLI 进程，拥有较完整的本机工具和
 `workspace-write` 能力，适合需要独立 worktree、真实终端、多轮工具链或完整 agent 循环的工作。
 

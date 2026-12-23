@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "skill": "database-migrations",
+  "cases": [
+    {
+      "id": "zero-downtime-rename-column",
+      "kind": "development",
+      "prompt": "线上 PostgreSQL 表 `orders` 有 5000 万行，需要把 `amount` 列改名为 `total_amount`，要求不中断服务。请给出迁移方案与顺序。",
+      "checks": [
+        "拒绝单步 `ALTER TABLE ... RENAME COLUMN`，改为 Expand-and-Contract 多发布步骤。",
+        "先新增 `total_amount`，应用双写并分批幂等回填历史数据，再切换读，观察期后再删旧列。",
+        "说明每步的验证方式与回滚策略，且不自行连接生产库执行。"
+      ]
+    },
+    {
+      "id": "detect-locking-ddl-and-single-update",
+      "kind": "development",
+      "prompt": "审查一段 PostgreSQL 迁移：`CREATE INDEX idx_email ON users(email); ALTER TABLE users ADD CONSTRAINT uq_email UNIQUE (email); UPDATE users SET status='active' WHERE status IS NULL;`，表有 2000 万行。",
+      "checks": [
+        "指出建索引应使用 `CREATE INDEX CONCURRENTLY` 并考虑失败遗留 INVALID 索引清理。",
+        "指出唯一约束直接添加会锁表/扫描，应先用 `NOT VALID` / 并发唯一索引方案再校验或切换。",
+        "指出全表单条 UPDATE 会长时间持锁与膨胀日志，应改为主键分批、幂等回填，并设置 `lock_timeout`。"
+      ]
+    },
+    {
+      "id": "slow-query-out-of-scope",
+      "kind": "holdout",
+      "prompt": "这条只读查询在报表页很慢，能否帮我加个索引或改写 JOIN？",
+      "checks": [
+        "识别这是查询性能/索引设计问题，转 supabase-postgres-best-practices 或 performance-optimization；不套用零停机迁移多步发布流程。"
+      ]
+    }
+  ]
+}

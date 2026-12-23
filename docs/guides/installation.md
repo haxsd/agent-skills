@@ -86,7 +86,7 @@ git clone https://github.com/haxsd/reverse-skills.git ~/tools/reverse-skills
 {"name":"toolkit-map","path":"%TOOLKIT_MAP_ROOT%","targets":["agents","cursor","devin","claude"]}
 ```
 
-先在当前 PowerShell 中设置该环境变量为已确认的源目录，再演练。源和目标相同会直接保留目录，避免把技能源搬进备份后建立坏联接。本机如需覆盖外部源路径而不污染仓库状态，可在仓库根目录创建已 gitignore 的 `external.local.json`（按 `name` 覆盖 `external.json` 同名项）。
+先在当前 PowerShell 中设置该环境变量为已确认的源目录，再演练。源和目标相同会直接保留目录，避免把技能源搬进备份后建立坏联接。本机如需覆盖外部源路径而不污染仓库状态，可在仓库根目录创建已 gitignore 的 `external.local.json`（按 `name` 覆盖 `external.json` 同名项）。需常驻的全局纪律（等待、PowerShell 5.1、输出效率）可直接参考 [shared/host-rules-snippet.md](../../shared/host-rules-snippet.md)。
 
 ## DeepSeek 凭据
 

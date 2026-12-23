@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "skill": "agent-cli-design",
+  "cases": [
+    {
+      "id": "stdout-stderr-and-exit-codes",
+      "kind": "development",
+      "prompt": "设计一个名为 `ls-skills` 的检查脚本：需要给 Agent 调用，支持机器解析，并在缺必需工具或参数写错时给出明确区分。请给出契约。",
+      "checks": [
+        "设计 `--json` 选项，要求 stdout 只输出合法 JSON，警告与诊断写到 stderr。",
+        "明确区分退出码：0 通过、1 业务检出问题、2 参数/用法或环境阻塞。"
+      ]
+    },
+    {
+      "id": "cross-platform-and-idempotent-write",
+      "kind": "development",
+      "prompt": "写一个给 Windows PowerShell 5.1 和 Linux/macOS bash 共用的链接安装脚本，重复运行不能破坏已有用户目录，也不能在换行上翻车。",
+      "checks": [
+        "要求提供 --dry-run、覆盖真实目录前先备份、重复运行幂等，并先校验未知目标再改动状态。",
+        "提醒用 .gitattributes 钉 LF 保护 .sh/tsv，.ps1 含中文需 UTF-8 BOM，并避免 POSIX/BSD 正则不兼容语法。"
+      ]
+    },
+    {
+      "id": "mcp-server-out-of-scope",
+      "kind": "holdout",
+      "prompt": "我要写一个 MCP Server，暴露 tools/list 和 resources 给 Claude Desktop 用，请设计协议和 schema。",
+      "checks": [
+        "识别这是 MCP 协议与工具注册开发，应转 mcp-builder，而不是只做 CLI 参数设计。"
+      ]
+    }
+  ]
+}

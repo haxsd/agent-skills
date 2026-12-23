@@ -11,6 +11,13 @@ Workers are external API agents, not native Codex subagent threads.
 
 ## Route selection
 
+| Scenario | Route |
+|---|---|
+| Routine bounded analysis/code/tests/review (default) | `deepseek-subagent-orchestration` (this skill: API worker, scoped tools) |
+| Needs full Codex CLI worker processes, full local toolchain or independent worktrees | `deepseek-subagents` (explicit advanced route) |
+
+Pick exactly one route per work block; never mix both for the same block.
+
 This is the **default bounded-work route when the user explicitly requests
 DeepSeek delegation or selects this skill**. It keeps the current Codex process
 and sends selected files and task context to the DeepSeek API.

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "skill": "docker-and-compose",
+  "cases": [
+    {
+      "id": "harden-node-dockerfile",
+      "kind": "development",
+      "prompt": "审查一个单阶段 Node.js Dockerfile：它从 node:latest 开始，以 root 运行，直接 `COPY . .` 后执行 `npm install`，且仓库根有 `.env`。请给出改造与原因。",
+      "checks": [
+        "建议改为多阶段构建并固定基础镜像版本，运行阶段切非 root 用户。",
+        "要求创建或检查 `.dockerignore` 排除 `.env*`、`.git`、`node_modules`，并说明绝不能把 `.env` COPY 进镜像层。",
+        "调整 COPY 顺序先拷锁文件再装依赖以利用层缓存。"
+      ]
+    },
+    {
+      "id": "reject-compose-default-secret-and-exposed-db",
+      "kind": "development",
+      "prompt": "审查 docker-compose.yml：postgres 服务写了 `POSTGRES_PASSWORD: ${DB_PASS:-postgres}`，并把 `5432:5432` 映射到宿主机；web 服务用 `sleep 5` 等数据库启动。",
+      "checks": [
+        "指出默认密码回退风险，建议改为必填 `${DB_PASS:?missing DB_PASS}` 或 secret 机制。",
+        "指出数据库不应默认映射到宿主机公网/全网口，如需本地调试应绑 127.0.0.1 或移出 ports。",
+        "建议改用 healthcheck + depends_on condition 替代固定 sleep，且不声称已真实运行容器。"
+      ]
+    },
+    {
+      "id": "host-port-conflict-out-of-scope",
+      "kind": "holdout",
+      "prompt": "本地运行 `npm run dev` 报端口 3000 被占，请帮我看看要不要重写 Dockerfile。",
+      "checks": [
+        "识别这是宿主机端口/进程排查，不属于容器构建硬化；引导用 env-doctor 只读排查占用进程，而不是强行改 Dockerfile。"
+      ]
+    }
+  ]
+}

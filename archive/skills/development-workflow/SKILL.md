@@ -29,5 +29,5 @@ description: 多步骤代码改动的计划、实施与交付；用于存在跨�
 不要预先重复写出整个实现，不强制逐步提交，不自动创建用户未要求的新聊天。
 
 <!-- provenance:start -->
-> 创作归属：本仓原创。来源、署名与许可见 [来源说明](../../ATTRIBUTION.md#development-workflow)。
+> 创作归属：本仓原创。来源、署名与许可见 [来源说明](../../../ATTRIBUTION.md#development-workflow)。
 <!-- provenance:end -->

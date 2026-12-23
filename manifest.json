@@ -56,7 +56,11 @@
       "java-spring-boot",
       "python-uv-workflow",
       "performance-optimization",
-      "ci-cd-and-automation"
+      "ci-cd-and-automation",
+      "docker-and-compose",
+      "database-migrations",
+      "observability-and-logging",
+      "agent-cli-design"
     ],
     "security": [
       "reverse-skill",
@@ -64,6 +68,14 @@
       "threat-model",
       "variant-analysis",
       "skill-scanner"
+    ],
+    "devops": [
+      "docker-and-compose",
+      "database-migrations",
+      "observability-and-logging",
+      "release-engineering",
+      "ci-cd-and-automation",
+      "gh-fix-ci"
     ]
   },
   "skills": [
@@ -114,13 +126,6 @@
       "origin": "agents",
       "defaultTargets": [
         "agents"
-      ]
-    },
-    {
-      "name": "development-workflow",
-      "origin": "codex",
-      "defaultTargets": [
-        "codex"
       ]
     },
     {
@@ -482,6 +487,41 @@
     },
     {
       "name": "agent-harness-design",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "docker-and-compose",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "database-migrations",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "observability-and-logging",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "release-engineering",
+      "origin": "agents",
+      "defaultTargets": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-cli-design",
       "origin": "agents",
       "defaultTargets": [
         "agents"

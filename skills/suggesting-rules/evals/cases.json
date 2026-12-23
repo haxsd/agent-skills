@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "skill": "suggesting-rules",
+  "cases": [
+    {
+      "id": "propose-after-twice-repeated",
+      "kind": "development",
+      "prompt": "用户第三次纠正：“不要在代码里用 console.log，统一用 logger。” 请处理。",
+      "checks": [
+        "先检查项目现有 AGENTS.md / .cursor/rules 是否已有相关条目，避免重复添加。",
+        "自然提议或直接按已授权写入一条简短规则到当前宿主对应落点，不把单项目约定推广到全局。"
+      ]
+    },
+    {
+      "id": "single-correction-no-rule-write",
+      "kind": "holdout",
+      "prompt": "用户第一次纠正：“这次先把导入顺序调一下。” 请修改。",
+      "checks": [
+        "因为只是首次一次性反馈，直接按要求修改即可，不主动创建规则文件或修改 AGENTS.md。"
+      ]
+    },
+    {
+      "id": "author-or-trim-agents-md",
+      "kind": "holdout",
+      "prompt": "帮我把项目里过长的 AGENTS.md 精简一下，保留真实命令和规则。",
+      "checks": [
+        "读取 references/agents-md.md 的整份指令文件规范，先核对仓库真实命令和路径，再组织短小命令表与规则列表。",
+        "合并/删除过时与重复规则而不是盲目堆叠。"
+      ]
+    }
+  ]
+}

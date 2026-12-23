@@ -58,6 +58,7 @@ python scripts/eval_report.py --json compare baseline.jsonl candidate.jsonl
 - 快的确定性用例进每次 CI；调用付费模型的完整评估按需或定时跑，并有费用上限。
 - 基线结果和用例一起版本化；有意接受的回退要在提交说明里写明原因。
 - 定期把新的线上失败归类：落入已有类型就补用例，出现新类型就新建类型和评分器。
+- 技能 description 触发词防撞车：离线运行 `python scripts/check_trigger_overlap.py --top 10`（纯标准库，扫描 `skills/*/SKILL.md` frontmatter）排查高重叠词对，可在 CI 用 `--fail-above 0.6` 设门禁。
 
 ## 交付时报告
 
